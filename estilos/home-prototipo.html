@@ -1,0 +1,522 @@
+<title>Home MCont</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap">
+<style>
+/* Layout: direção 5 "Perto de você" (claro, humano, serifa) + toques da 3 "Aurora Marinho" (luz em movimento, menu de vidro, cards spotlight, selo com brilho).
+   Visual único e deliberado: faixas claras alternando com faixas Noite. Container de 1200px. */
+:root{
+  --marinho:#003064; --noite:#0d1b2a; --azul:#0080c8; --azul-texto:#00578a; --azul-claro:#7fb8e6;
+  --dourado:#f4d09a; --ardosia:#1f3a5a; --nevoa:#e8edf3; --grafite:#4a5868; --borda:#dce3eb; --fundo:#f4f6f9; --texto-claro:#a9b6c6; --branco:#ffffff;
+  --titulo:"DM Serif Display",Georgia,serif;         /* fonte de títulos do design system MCont */
+  --texto:"Plus Jakarta Sans","Satoshi",Montserrat,system-ui,sans-serif; /* proposta: Satoshi (Fontshare) */
+  --marca:Montserrat,system-ui,sans-serif;            /* logo e números */
+  --ease:cubic-bezier(0.22,1,0.36,1);
+  --raio-card:18px; --raio-bloco:14px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--branco);color:var(--noite);font-family:var(--texto);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--branco)}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--azul-texto)}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px;border-radius:6px}
+.in{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.rotulo{font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--grafite);display:inline-flex;align-items:center;gap:10px}
+.rotulo::after{content:"";width:40px;height:1px;background:currentColor;opacity:.6}
+.escuro .rotulo{color:var(--texto-claro)}
+.h2{font-family:var(--titulo);font-weight:400;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;color:var(--marinho)}
+.h2 em{font-style:normal;color:var(--azul-texto)}
+.escuro .h2{color:var(--branco)} .escuro .h2 em{color:var(--dourado)}
+.sec{padding-block:clamp(64px,9vw,112px)}
+.sec-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:40px}
+.sec-cab .l{display:flex;flex-direction:column;gap:14px;max-width:640px}
+.sec-cab p.apoio{color:var(--grafite);max-width:46ch}
+.escuro .sec-cab p.apoio{color:var(--texto-claro)}
+
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;font:700 15px var(--texto);border:0;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .25s var(--ease),transform .25s var(--ease)}
+.pill.pri{background:var(--marinho);color:var(--branco)} .pill.pri:hover{background:var(--noite)}
+.pill.ouro{background:var(--dourado);color:var(--noite)} .pill.ouro:hover{background:#f7dcb3}
+.pill.sec{background:var(--nevoa);color:var(--noite)} .pill.sec:hover{background:#dbe3ec}
+.pill.vidro{background:rgba(255,255,255,.08);color:var(--branco);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.pill svg{flex:none}
+
+/* barra de progresso de leitura (Motion Primitives · Scroll Progress) */
+.progresso{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;z-index:70;background:linear-gradient(90deg,var(--azul),var(--marinho));transform-origin:left;transform:scaleX(0)}
+
+/* menu de vidro flutuante (da direção 3) */
+.nav-wrap{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:50;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));margin-top:14px}
+.nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 18px;border-radius:999px;
+  background:rgba(255,255,255,.62);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:inset 0 0 0 1px rgba(13,27,42,.08),0 10px 30px -14px rgba(13,27,42,.25);transition:background .3s}
+.nav.solido{background:rgba(255,255,255,.88)}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--marinho)}
+.logo b{font:900 19px/1 var(--marca);letter-spacing:-.2px;display:block}
+.logo small{font:700 6.5px var(--marca);letter-spacing:.22em;display:block}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:10px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--noite);text-decoration:none}
+.nav ul a:hover{background:rgba(0,48,100,.07)}
+.nav .acoes{display:flex;gap:8px;align-items:center}
+.nav .pill{height:42px;padding:0 18px;font-size:14px}
+.btn-menu{display:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--nevoa);color:var(--noite);cursor:pointer;place-items:center}
+.menu-movel{max-width:1080px;margin:8px auto 0;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:22px;padding:10px;box-shadow:0 16px 40px -16px rgba(13,27,42,.35)}
+.menu-movel a{display:block;padding:14px 16px;border-radius:14px;font-weight:600;color:var(--noite);text-decoration:none}
+.menu-movel a:hover{background:var(--fundo)}
+.nav ul a,.logo span{white-space:nowrap}
+@media (max-width:1060px){.nav ul,.nav .acoes .pill.sec{display:none}.btn-menu{display:grid}}
+@media (max-width:480px){.nav .acoes .pill.pri{display:none}}
+
+/* aurora (da direção 3), versão clara e versão escura */
+.aurora{position:absolute;inset:-25%;z-index:0;pointer-events:none;filter:blur(70px)}
+.aurora span{position:absolute;border-radius:50%;animation:flutuar 20s ease-in-out infinite alternate}
+@keyframes flutuar{0%{transform:translate(0,0) scale(1)}50%{transform:translate(7%,5%) scale(1.12)}100%{transform:translate(-6%,9%) scale(.94)}}
+.aurora.clara span:nth-child(1){width:45%;height:55%;left:40%;top:5%;background:radial-gradient(circle,rgba(127,184,230,.55),transparent 70%)}
+.aurora.clara span:nth-child(2){width:38%;height:45%;left:62%;top:30%;background:radial-gradient(circle,rgba(0,128,200,.28),transparent 70%);animation-duration:24s}
+.aurora.clara span:nth-child(3){width:30%;height:35%;left:20%;top:45%;background:radial-gradient(circle,rgba(244,208,154,.35),transparent 70%);animation-duration:28s}
+.aurora.noite span{mix-blend-mode:screen}
+.aurora.noite span:nth-child(1){width:55%;height:60%;left:0;top:0;background:radial-gradient(circle,#003064,transparent 70%)}
+.aurora.noite span:nth-child(2){width:45%;height:55%;left:50%;top:10%;background:radial-gradient(circle,rgba(0,128,200,.75),transparent 70%);animation-duration:24s}
+.aurora.noite span:nth-child(3){width:35%;height:40%;left:30%;top:40%;background:radial-gradient(circle,rgba(127,184,230,.45),transparent 70%);animation-duration:28s}
+.grao{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* hero */
+.hero{position:relative;overflow:hidden;isolation:isolate;margin-top:-86px;padding-top:calc(env(safe-area-inset-top,0px) + 130px);padding-bottom:72px;background:linear-gradient(180deg,#fff 0%,var(--fundo) 100%)}
+.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+@media (max-width:900px){.hero .in{grid-template-columns:1fr}}
+.hero .col{display:flex;flex-direction:column;gap:24px;min-width:0}
+.selo{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(0,48,100,.12);text-decoration:none;font-size:13px;font-weight:600;max-width:100%}
+.selo .brilho{background:linear-gradient(110deg,var(--grafite) 35%,var(--azul) 50%,var(--grafite) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3.4s linear infinite;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.selo .seta{flex:none;width:26px;height:26px;border-radius:50%;background:var(--marinho);color:#fff;display:grid;place-items:center}
+@keyframes shimmer{to{background-position:-250% 0}}
+.hero h1{font-family:var(--titulo);font-weight:400;font-size:clamp(44px,7vw,88px);line-height:1;letter-spacing:-.015em;color:var(--marinho)}
+.hero h1 em{font-style:normal;color:var(--azul-texto)}
+.w{display:inline-block;animation:surgir .7s var(--ease) both;animation-delay:calc(var(--i,0)*70ms + 150ms)}
+@keyframes surgir{from{opacity:0;transform:translateY(10px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.hero .lead{font-size:18px;color:var(--grafite);max-width:46ch}
+.hero .botoes{display:flex;flex-wrap:wrap;gap:12px}
+.unidades{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}
+@media (max-width:480px){.unidades{grid-template-columns:1fr}}
+.unid{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:var(--raio-bloco);background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px rgba(13,27,42,.06);font-size:13px;color:var(--grafite);text-decoration:none}
+.unid b{display:block;color:var(--noite);font-size:14px}
+.unid svg{flex:none;color:var(--azul);margin-top:3px}
+
+/* pilha de fotos + depoimento (Aceternity · Animated Testimonials) */
+.pilha{position:relative;width:100%;max-width:420px;height:460px;justify-self:center}
+.foto{position:absolute;inset:0 0 90px 0;border-radius:26px;display:flex;align-items:flex-end;padding:20px;font-size:13px;font-weight:600;color:#c9d3df;overflow:hidden;
+  transition:transform .8s var(--ease),opacity .8s var(--ease);background:linear-gradient(160deg,#1f3a5a,#0d1b2a)}
+.foto::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 70% 10%,rgba(127,184,230,.35),transparent 60%)}
+.foto:nth-child(2){background:linear-gradient(160deg,#003064,#0d1b2a)}
+.foto:nth-child(3){background:linear-gradient(160deg,#00578a,#003064)}
+.foto span{position:relative;z-index:1}
+.foto[data-pos="0"]{transform:none;z-index:3}
+.foto[data-pos="1"]{transform:rotate(5deg) translate(18px,-8px) scale(.94);z-index:2;opacity:.85}
+.foto[data-pos="2"]{transform:rotate(-6deg) translate(-18px,-4px) scale(.9);z-index:1;opacity:.6}
+.depo{position:absolute;left:16px;right:16px;bottom:0;z-index:4;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;box-shadow:0 18px 40px -16px rgba(13,27,42,.35);padding:18px 20px}
+.depo q{display:block;font-family:var(--titulo);font-size:18px;line-height:1.35;color:var(--noite);transition:opacity .35s}
+.depo .quem{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:13px;color:var(--grafite)}
+.depo .nav-dep{display:flex;gap:6px}
+.depo button{width:40px;height:40px;border-radius:50%;border:1px solid var(--borda);background:#fff;color:var(--marinho);cursor:pointer;display:grid;place-items:center}
+.depo button:hover{background:var(--fundo)}
+
+/* faixa de áreas (Motion Primitives · Infinite Slider) */
+.faixa{border-block:1px solid var(--borda);background:#fff;overflow:hidden;padding-block:20px;
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.trilho{display:flex;width:max-content;animation:rolar 36s linear infinite}
+.faixa:hover .trilho{animation-play-state:paused}
+.trilho span{display:flex;align-items:center;gap:28px;padding-right:28px;font:600 15px var(--texto);color:var(--marinho);white-space:nowrap}
+.trilho span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--azul)}
+@keyframes rolar{to{transform:translateX(-50%)}}
+
+/* serviços em faixa Noite com aurora + spotlight (da direção 3) */
+.escuro{position:relative;overflow:hidden;isolation:isolate;background:var(--noite);color:var(--branco)}
+.escuro .in{position:relative;z-index:2}
+.servicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.servicos{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.servicos{grid-template-columns:1fr}}
+.spot{position:relative;border-radius:var(--raio-card);padding:26px;background:rgba(19,38,59,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);overflow:hidden;display:flex;flex-direction:column;gap:12px;--x:50%;--y:0%;min-width:0}
+.spot::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--x) var(--y),rgba(127,184,230,.2),transparent 60%);opacity:0;transition:opacity .35s}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(240px circle at var(--x) var(--y),rgba(244,208,154,.85),transparent 60%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s}
+.spot:hover::before,.spot:hover::after,.spot:focus-within::before,.spot:focus-within::after{opacity:1}
+.spot > *{position:relative}
+.spot .ico{width:44px;height:44px;border-radius:12px;background:rgba(127,184,230,.12);color:var(--azul-claro);display:grid;place-items:center}
+.spot h3{font-size:18px;font-weight:700;line-height:1.3}
+.spot p{font-size:14px;color:var(--texto-claro)}
+.spot ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.spot li{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:#c9d3df}
+.spot.destaque{background:linear-gradient(160deg,rgba(0,48,100,.9),rgba(19,38,59,.7))}
+.spot.destaque .ico{background:var(--dourado);color:var(--noite)}
+
+/* como começar (Motion Primitives · Animated Background + Transition Panel) */
+.inicio{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+@media (max-width:900px){.inicio{grid-template-columns:1fr}}
+.abas{position:relative;display:flex;flex-direction:column;gap:6px}
+.abas .fundo-aba{position:absolute;left:0;right:0;border-radius:var(--raio-card);background:var(--marinho);transition:transform .5s var(--ease),height .5s var(--ease);z-index:0}
+.aba{position:relative;z-index:1;text-align:left;border:0;background:transparent;cursor:pointer;padding:20px 22px;border-radius:var(--raio-card);font-family:inherit;color:var(--noite);display:flex;gap:16px;align-items:flex-start;transition:color .35s}
+.aba b{display:block;font-size:18px}
+.aba span.d{font-size:14px;color:var(--grafite);transition:color .35s}
+.aba .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--nevoa);display:grid;place-items:center;color:var(--marinho);transition:background .35s,color .35s}
+.aba[aria-selected="true"]{color:#fff}
+.aba[aria-selected="true"] span.d{color:#c9d3df}
+.aba[aria-selected="true"] .n{background:var(--dourado);color:var(--noite)}
+.aba:not([aria-selected="true"]):hover{background:var(--fundo)}
+.painel{background:var(--fundo);border-radius:24px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:20px;min-height:100%}
+.painel h3{font-family:var(--titulo);font-weight:400;font-size:30px;line-height:1.1;color:var(--marinho)}
+.passos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.passos li{display:grid;grid-template-columns:32px 1fr;gap:14px;padding-block:14px;border-top:1px solid var(--borda);animation:surgir .5s var(--ease) both;animation-delay:calc(var(--i)*70ms)}
+.passos li:first-child{border-top:0}
+.passos .num{font:800 13px var(--marca);color:var(--azul-texto);font-variant-numeric:tabular-nums;padding-top:2px}
+.passos b{display:block;font-size:15px}
+.passos span{font-size:14px;color:var(--grafite)}
+
+/* equipe (Aceternity · Focus Cards) */
+.equipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.equipe{grid-template-columns:1fr 1fr}}
+.membro{position:relative;aspect-ratio:3/4;max-width:100%;border-radius:var(--raio-card);overflow:hidden;background:linear-gradient(160deg,#1f3a5a,#0d1b2a);display:flex;align-items:flex-end;padding:18px;color:#fff;transition:filter .4s var(--ease),transform .4s var(--ease)}
+.membro:nth-child(2n){background:linear-gradient(160deg,#003064,#0d1b2a)}
+.membro .ph{position:absolute;top:16px;left:18px;font-size:12px;font-weight:600;color:var(--texto-claro)}
+.membro b{display:block;font-size:16px}
+.membro small{font-size:13px;color:#c9d3df;display:flex;align-items:center;gap:8px}
+.membro small i{width:10px;height:10px;border-radius:50%;display:inline-block}
+@media (hover:hover){.equipe:hover .membro:not(:hover){filter:blur(3px) saturate(.6);transform:scale(.98)}}
+
+/* depoimentos (Aceternity · Infinite Moving Cards) */
+.mural{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mural .trilho{animation-duration:60s;gap:0}
+.mural:hover .trilho{animation-play-state:paused}
+.cartao-dep{width:340px;margin-right:16px;flex:none;background:#fff;border-radius:var(--raio-card);padding:22px;box-shadow:inset 0 0 0 1px var(--borda);display:flex;flex-direction:column;gap:14px;white-space:normal}
+.cartao-dep q{font-family:var(--titulo);font-size:17px;line-height:1.4;color:var(--noite)}
+.cartao-dep span{font-size:13px;color:var(--grafite)}
+
+/* conteúdos */
+.conteudos{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+@media (max-width:900px){.conteudos{grid-template-columns:1fr}}
+.post{border-radius:var(--raio-card);overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--borda);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.post:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--borda),0 18px 40px -20px rgba(13,27,42,.35)}
+.post .capa{position:relative;aspect-ratio:16/10;max-width:100%;background:var(--noite);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.post .capa .ed{font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--texto-claro);display:flex;align-items:center;gap:10px}
+.post .capa .ed::after{content:"";width:34px;height:1px;background:currentColor}
+.post .capa strong{font-family:var(--titulo);font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.05}
+.post .capa strong em{font-style:normal;color:var(--dourado)}
+.post .capa.azul{background:var(--marinho)}
+.post .capa.ard{background:var(--ardosia)}
+.post .capa .pts{position:absolute;right:16px;top:16px;width:104px;height:78px;background-image:radial-gradient(#fff 2.5px,transparent 3px);background-size:26px 26px;opacity:.18}
+.post .corpo{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px}
+.post .corpo b{font-size:16px}
+.post .corpo span{font-size:13px;color:var(--grafite)}
+
+/* rádio e eventos */
+.radio{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--fundo);border-radius:24px;padding:clamp(22px,3vw,32px)}
+@media (max-width:760px){.radio{grid-template-columns:1fr}}
+.onda{display:flex;align-items:flex-end;gap:4px;height:44px}
+.onda i{width:5px;border-radius:3px;background:var(--azul);animation:onda 1.1s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-130ms)}
+@keyframes onda{from{height:20%}to{height:100%}}
+.radio h3{font-family:var(--titulo);font-weight:400;font-size:26px;color:var(--marinho);line-height:1.15}
+.radio p{font-size:14px;color:var(--grafite)}
+
+/* CTA final */
+.cta .in{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+@media (max-width:900px){.cta .in{grid-template-columns:1fr}}
+.cta .h2{font-size:clamp(36px,5.4vw,64px)}
+.cta .lead{color:#c9d3df;max-width:46ch;margin-top:18px}
+.contato{background:rgba(255,255,255,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.contato .linha{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px;color:#c9d3df}
+.contato .linha:last-of-type{border-bottom:0}
+.contato .linha b{color:#fff;font-size:15px;user-select:all}
+
+/* rodapé */
+footer{background:var(--noite);color:var(--texto-claro);border-top:1px solid rgba(255,255,255,.08);padding-block:40px;font-size:13px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer .logo{color:#fff}
+
+/* ficha do protótipo */
+.ficha{background:var(--fundo);padding-block:56px;border-top:1px solid var(--borda)}
+.ficha .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:20px}
+.ficha .item{background:#fff;border-radius:var(--raio-bloco);padding:16px 18px;font-size:13px;color:var(--grafite)}
+.ficha .item b{display:block;color:var(--noite);font-size:14px;margin-bottom:4px}
+.ficha h2{font-family:var(--titulo);font-weight:400;font-size:28px;color:var(--marinho)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;animation-delay:0ms!important;transition-duration:1ms!important;scroll-behavior:auto!important}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sim" viewBox="0 0 120 100"><polygon points="8,92 8,18 28,18 54,52 54,78 28,46 28,92" fill="currentColor"/><rect x="58" y="60" width="8" height="32" fill="#0080C8"/><rect x="69" y="48" width="8" height="44" fill="#0080C8"/><rect x="80" y="30" width="16" height="62" fill="currentColor"/><polyline points="10,72 46,42 64,56 100,18" fill="none" stroke="#0080C8" stroke-width="6" stroke-linejoin="round"/><polygon points="86,14 106,10 102,30" fill="#0080C8"/></symbol>
+  <symbol id="sim-b" viewBox="0 0 120 100"><g fill="#fff"><polygon points="8,92 8,18 28,18 54,52 54,78 28,46 28,92"/><rect x="58" y="60" width="8" height="32"/><rect x="69" y="48" width="8" height="44"/><rect x="80" y="30" width="16" height="62"/><polygon points="86,14 106,10 102,30"/></g><polyline points="10,72 46,42 64,56 100,18" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="progresso" id="progresso" aria-hidden="true"></div>
+
+<div class="nav-wrap">
+  <nav class="nav" id="nav" aria-label="Menu principal">
+    <a class="logo" href="#topo" aria-label="MCont, início"><svg width="34" height="28" aria-hidden="true"><use href="#sim"/></svg><span><b>MCONT</b><small>ASSESSORIA CONTÁBIL</small></span></a>
+    <ul>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#comecar">Como começar</a></li>
+      <li><a href="#equipe">Equipe</a></li>
+      <li><a href="#conteudos">Conteúdos</a></li>
+      <li><a href="#contato">Unidades</a></li>
+    </ul>
+    <div class="acoes">
+      <a class="pill sec" href="#contato">Área do cliente</a>
+      <a class="pill pri" href="#contato">Fale com um contador</a>
+      <button class="btn-menu" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </nav>
+  <div class="menu-movel" id="menu-movel" hidden>
+    <a href="#servicos">Serviços</a><a href="#comecar">Como começar</a><a href="#equipe">Equipe</a><a href="#conteudos">Conteúdos</a><a href="#contato">Unidades e contato</a><a href="#contato">Área do cliente</a>
+  </div>
+</div>
+
+<main id="topo">
+
+<section class="hero" aria-labelledby="h-hero">
+  <div class="aurora clara" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="grao" aria-hidden="true"></div>
+  <div class="in">
+    <div class="col">
+      <a class="selo" href="#conteudos"><span class="brilho">Novo: o que a escala 6x1 muda na sua folha</span><span class="seta"><svg width="14" height="14" aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+      <h1 id="h-hero" class="split" data-txt="Contabilidade de confiança, |perto de você.|"></h1>
+      <p class="lead">O escritório de contabilidade e assessoria empresarial que atende sua empresa pelo nome, em Rio Preto, em Jaci ou no WhatsApp. Qualidade, competência, ética e credibilidade.</p>
+      <div class="botoes">
+        <a class="pill pri" href="#contato"><svg width="18" height="18" aria-hidden="true"><use href="#i-zap"/></svg>Chamar no WhatsApp</a>
+        <a class="pill sec" href="#servicos">Ver serviços</a>
+      </div>
+      <div class="unidades">
+        <a class="unid" href="https://www.google.com/maps/search/?api=1&query=Rua+Santos+Dumont+107+S%C3%A3o+Jos%C3%A9+do+Rio+Preto" target="_blank" rel="noopener"><svg width="16" height="16" aria-hidden="true"><use href="#i-pin"/></svg><span><b>São José do Rio Preto</b>Rua Santos Dumont, 107</span></a>
+        <a class="unid" href="https://www.google.com/maps/search/?api=1&query=Rua+S%C3%A3o+Benedito+531+Jaci+SP" target="_blank" rel="noopener"><svg width="16" height="16" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Jaci</b>Rua São Benedito, 531, Centro</span></a>
+      </div>
+    </div>
+    <div class="pilha" aria-label="Depoimentos de clientes">
+      <div class="foto" data-pos="0"><span>[FOTO DA EQUIPE NO ESCRITÓRIO]</span></div>
+      <div class="foto" data-pos="1"><span>[FOTO DE ATENDIMENTO A CLIENTE]</span></div>
+      <div class="foto" data-pos="2"><span>[FOTO DA UNIDADE DE JACI]</span></div>
+      <div class="depo">
+        <q id="depo-txt">[Depoimento real de cliente, tirado do destaque Feedbacks]</q>
+        <div class="quem"><span id="depo-quem">[Nome · Empresa]</span>
+          <span class="nav-dep">
+            <button type="button" id="depo-ant" aria-label="Depoimento anterior"><svg width="14" height="14" style="transform:scaleX(-1)" aria-hidden="true"><use href="#i-seta"/></svg></button>
+            <button type="button" id="depo-prox" aria-label="Próximo depoimento"><svg width="14" height="14" aria-hidden="true"><use href="#i-seta"/></svg></button>
+          </span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="faixa" aria-label="Áreas atendidas">
+  <div class="trilho">
+    <span>Fiscal</span><span>Contábil</span><span>Departamento pessoal</span><span>Societário</span><span>Financeiro</span><span>Tributário</span><span>MEI</span><span>MEI Caminhoneiro</span><span>Abertura de empresa</span>
+    <span aria-hidden="true">Fiscal</span><span aria-hidden="true">Contábil</span><span aria-hidden="true">Departamento pessoal</span><span aria-hidden="true">Societário</span><span aria-hidden="true">Financeiro</span><span aria-hidden="true">Tributário</span><span aria-hidden="true">MEI</span><span aria-hidden="true">MEI Caminhoneiro</span><span aria-hidden="true">Abertura de empresa</span>
+  </div>
+</div>
+
+<section class="sec escuro" id="servicos" aria-labelledby="h-serv">
+  <div class="aurora noite" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="grao" aria-hidden="true"></div>
+  <div class="in">
+    <div class="sec-cab">
+      <div class="l"><span class="rotulo">Serviços</span><h2 class="h2" id="h-serv">Todas as áreas da contabilidade, <em>num só lugar.</em></h2></div>
+      <p class="apoio">Cada departamento tem gente dedicada. Você fala com uma equipe só, que conhece a sua empresa inteira.</p>
+    </div>
+    <div class="servicos">
+      <article class="spot"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span><h3>Fiscal e tributário</h3><p>Apuração de impostos, guias no prazo e planejamento tributário para pagar só o que é devido.</p><ul><li>Simples Nacional</li><li>Lucro Presumido</li><li>Reforma tributária</li></ul></article>
+      <article class="spot"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h4"/></svg></span><h3>Contábil</h3><p>Escrituração, balancetes e balanço que mostram como a empresa está de verdade.</p><ul><li>Balancete mensal</li><li>Balanço anual</li></ul></article>
+      <article class="spot"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Departamento pessoal</h3><p>Folha, férias, rescisões e eSocial, com as mudanças de escala explicadas sem juridiquês.</p><ul><li>Folha de pagamento</li><li>eSocial</li><li>Escala 6x1</li></ul></article>
+      <article class="spot"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span><h3>Societário</h3><p>Abertura, alteração e encerramento de empresa, com contrato social e alvarás em ordem.</p><ul><li>Abertura de empresa</li><li>Alterações contratuais</li></ul></article>
+      <article class="spot"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span><h3>Financeiro</h3><p>Organização de contas a pagar e receber para você decidir com números na mão.</p><ul><li>Fluxo de caixa</li><li>Assessoria empresarial</li></ul></article>
+      <article class="spot destaque"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><h3>MEI e MEI Caminhoneiro</h3><p>Abertura, DAS em dia e declaração anual para quem trabalha sozinho ou na estrada.</p><ul><li>DAS mensal</li><li>Declaração anual (DASN)</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="comecar" aria-labelledby="h-comecar">
+  <div class="in">
+    <div class="sec-cab"><div class="l"><span class="rotulo">Como começar</span><h2 class="h2" id="h-comecar">Qual é o seu <em>momento?</em></h2></div></div>
+    <div class="inicio">
+      <div class="abas" role="tablist" aria-label="Escolha o seu caso" id="abas">
+        <span class="fundo-aba" id="fundo-aba" aria-hidden="true"></span>
+        <button class="aba" role="tab" id="aba-abrir" aria-selected="true" aria-controls="painel" data-caso="abrir" type="button"><span class="n"><svg width="16" height="16" aria-hidden="true"><use href="#i-seta"/></svg></span><span><b>Quero abrir uma empresa</b><span class="d">Do tipo de empresa ao CNPJ ativo.</span></span></button>
+        <button class="aba" role="tab" id="aba-trocar" aria-selected="false" aria-controls="painel" data-caso="trocar" type="button"><span class="n"><svg width="16" height="16" aria-hidden="true"><use href="#i-seta"/></svg></span><span><b>Quero trocar de contador</b><span class="d">A gente cuida da transição.</span></span></button>
+        <button class="aba" role="tab" id="aba-mei" aria-selected="false" aria-controls="painel" data-caso="mei" type="button"><span class="n"><svg width="16" height="16" aria-hidden="true"><use href="#i-seta"/></svg></span><span><b>Sou MEI</b><span class="d">Ou MEI Caminhoneiro.</span></span></button>
+      </div>
+      <div class="painel" id="painel" role="tabpanel" aria-labelledby="aba-abrir">
+        <h3 id="painel-tit">Abrir empresa</h3>
+        <ol class="passos" id="painel-passos"></ol>
+        <div><a class="pill pri" href="#contato" id="painel-cta">Abrir minha empresa</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="equipe" style="background:var(--fundo)" aria-labelledby="h-equipe">
+  <div class="in">
+    <div class="sec-cab">
+      <div class="l"><span class="rotulo">Equipe</span><h2 class="h2" id="h-equipe">Quem vai <em>cuidar da sua empresa</em></h2></div>
+      <p class="apoio">Conheça os contadores e especialistas de cada departamento.</p>
+    </div>
+    <div class="equipe">
+      <div class="membro"><span class="ph">[FOTO]</span><div><b>[Nome]</b><small><i style="background:#0080c8"></i>Fiscal</small></div></div>
+      <div class="membro"><span class="ph">[FOTO]</span><div><b>[Nome]</b><small><i style="background:#f4d09a"></i>Contábil</small></div></div>
+      <div class="membro"><span class="ph">[FOTO]</span><div><b>[Nome]</b><small><i style="background:#7fb8e6"></i>Pessoal</small></div></div>
+      <div class="membro"><span class="ph">[FOTO]</span><div><b>[Nome]</b><small><i style="background:#c9d3df"></i>Societário</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-depo">
+  <div class="in"><div class="sec-cab"><div class="l"><span class="rotulo">Feedbacks</span><h2 class="h2" id="h-depo">O que dizem <em>nossos clientes</em></h2></div></div></div>
+  <div class="mural"><div class="trilho">
+    <div class="cartao-dep"><q>[Depoimento 1 do destaque Feedbacks]</q><span>[Nome · Empresa · Cidade]</span></div>
+    <div class="cartao-dep"><q>[Depoimento 2: cliente MEI]</q><span>[Nome · Empresa · Cidade]</span></div>
+    <div class="cartao-dep"><q>[Depoimento 3: empresa com funcionários]</q><span>[Nome · Empresa · Cidade]</span></div>
+    <div class="cartao-dep"><q>[Depoimento 4: cliente de Jaci]</q><span>[Nome · Empresa · Cidade]</span></div>
+    <div class="cartao-dep" aria-hidden="true"><q>[Depoimento 1 do destaque Feedbacks]</q><span>[Nome · Empresa · Cidade]</span></div>
+    <div class="cartao-dep" aria-hidden="true"><q>[Depoimento 2: cliente MEI]</q><span>[Nome · Empresa · Cidade]</span></div>
+    <div class="cartao-dep" aria-hidden="true"><q>[Depoimento 3: empresa com funcionários]</q><span>[Nome · Empresa · Cidade]</span></div>
+    <div class="cartao-dep" aria-hidden="true"><q>[Depoimento 4: cliente de Jaci]</q><span>[Nome · Empresa · Cidade]</span></div>
+  </div></div>
+</section>
+
+<section class="sec" id="conteudos" style="padding-top:0" aria-labelledby="h-cont">
+  <div class="in">
+    <div class="sec-cab">
+      <div class="l"><span class="rotulo">Conteúdos</span><h2 class="h2" id="h-cont">Notícia em pauta, <em>explicada.</em></h2></div>
+      <a class="pill sec" href="#conteudos">Ver todos os conteúdos</a>
+    </div>
+    <div class="conteudos">
+      <a class="post" href="#conteudos"><div class="capa"><span class="pts" aria-hidden="true"></span><span class="ed">DEPARTAMENTO PESSOAL</span><strong>Escala 6x1: <em>o que muda para sua empresa</em></strong></div><div class="corpo"><b>Entenda a escala 6x1</b><span>Vídeo e resumo para quem tem funcionários.</span></div></a>
+      <a class="post" href="#conteudos"><div class="capa azul"><span class="ed">NOTÍCIA EM PAUTA</span><strong>É MEI e tem <em>dívidas?</em></strong></div><div class="corpo"><b>Proposta de perdão de dívidas do MEI</b><span>O que já foi aprovado e o que ainda depende do Congresso.</span></div></a>
+      <a class="post" href="#conteudos"><div class="capa ard"><span class="ed">EVENTOS</span><strong>A Arte de <em>Fazer Negócios</em></strong></div><div class="corpo"><b>Lançamento nacional do livro</b><span>[Resumo do lançamento e participação da MCont]</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="in" style="padding-bottom:clamp(64px,9vw,112px)" aria-labelledby="h-radio">
+  <div class="radio">
+    <div class="onda" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i></div>
+    <div><h3 id="h-radio">A MCont também fala no rádio</h3><p>Participações na rádio FM e eventos para empresários da região. [Programa, dia e horário]</p></div>
+    <a class="pill pri" href="#conteudos">Ouvir participações</a>
+  </div>
+</section>
+
+<section class="sec escuro cta" id="contato" aria-labelledby="h-cta">
+  <div class="aurora noite" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="grao" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <span class="rotulo">Contato</span>
+      <h2 class="h2" id="h-cta" style="margin-top:14px">Vamos conversar sobre a <em>sua empresa?</em></h2>
+      <p class="lead">Chame no WhatsApp ou visite uma das unidades. Um contador responde e explica os próximos passos.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
+        <a class="pill ouro" href="#contato"><svg width="18" height="18" aria-hidden="true"><use href="#i-zap"/></svg>Fale com um contador</a>
+        <a class="pill vidro" href="#contato">Área do cliente</a>
+      </div>
+    </div>
+    <div class="contato">
+      <div class="linha"><span>WhatsApp</span><b>[(17) 0000-0000]</b></div>
+      <div class="linha"><span>Rio Preto</span><b>Rua Santos Dumont, 107</b></div>
+      <div class="linha"><span>Jaci</span><b>Rua São Benedito, 531</b></div>
+      <div class="linha"><span>Instagram</span><b>@mcontcontabil</b></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <a class="logo" href="#topo" aria-label="MCont, voltar ao início"><svg width="30" height="25" aria-hidden="true"><use href="#sim-b"/></svg><span><b>MCONT</b><small>ASSESSORIA CONTÁBIL</small></span></a>
+    <span>MCONT Assessoria Contábil · CNPJ [00.000.000/0001-00] · CRC [número]</span>
+  </div>
+</footer>
+
+<section class="ficha" aria-labelledby="h-ficha">
+  <div class="in">
+    <span class="rotulo">Ficha do protótipo</span>
+    <h2 id="h-ficha" style="margin-top:10px">Direção 5 com toques da 3: o que vira componente</h2>
+    <div class="grade">
+      <div class="item"><b>Menu de vidro flutuante</b>Aceternity · Floating Navbar / Resizable Navbar. Fica mais opaco ao rolar.</div>
+      <div class="item"><b>Luz em movimento</b>React Bits · Soft Aurora, em versão clara no topo e escura nas faixas Noite.</div>
+      <div class="item"><b>Selo com brilho</b>Motion Primitives · Text Shimmer, para a novidade da semana.</div>
+      <div class="item"><b>Título palavra a palavra</b>Motion Primitives · Text Effect (blur + subida, 70 ms por palavra).</div>
+      <div class="item"><b>Fotos em pilha + depoimento</b>Aceternity · Animated Testimonials, troca a cada 6 s.</div>
+      <div class="item"><b>Cards de serviço</b>Aceternity · Card Spotlight + Glowing Effect, borda dourada seguindo o mouse.</div>
+      <div class="item"><b>Abas “Como começar”</b>Motion Primitives · Animated Background + Transition Panel.</div>
+      <div class="item"><b>Equipe</b>Aceternity · Focus Cards (os outros desfocam no hover).</div>
+      <div class="item"><b>Faixas infinitas</b>Motion Primitives · Infinite Slider; Aceternity · Infinite Moving Cards nos depoimentos.</div>
+      <div class="item"><b>Progresso de leitura</b>Motion Primitives · Scroll Progress, fio azul no topo.</div>
+      <div class="item"><b>Fontes</b>Títulos em DM Serif Display (a do design system), sem itálico; destaque só pela cor. Texto: proposta Satoshi (Fontshare), aqui com Plus Jakarta Sans no lugar. Montserrat no logo.</div>
+      <div class="item"><b>Texto entre colchetes</b>Conteúdo que falta: fotos, depoimentos, WhatsApp, CNPJ e CRC. Endereços a confirmar.</div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var reduzir=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // título palavra a palavra
+  document.querySelectorAll('.split').forEach(function(el){
+    var t=el.getAttribute('data-txt'), i=0;
+    el.innerHTML=t.split('|').map(function(p,k){
+      var seg=p.split(/(\s+)/).map(function(w){return w.trim()?'<span class="w" style="--i:'+(i++)+'">'+w+'</span>':w}).join('');
+      return k%2?'<em>'+seg+'</em>':seg;
+    }).join('');
+    el.setAttribute('aria-label',t.replace(/\|/g,''));
+  });
+
+  // progresso de leitura + menu mais opaco ao rolar
+  var barra=document.getElementById('progresso'), nav=document.getElementById('nav');
+  function rolar(){var h=document.documentElement.scrollHeight-innerHeight; barra.style.transform='scaleX('+(h>0?scrollY/h:0)+')'; nav.classList.toggle('solido',scrollY>40);}
+  addEventListener('scroll',rolar,{passive:true}); rolar();
+
+  // menu no celular
+  var bm=document.getElementById('btn-menu'), mm=document.getElementById('menu-movel');
+  bm.addEventListener('click',function(){var a=mm.hidden; mm.hidden=!a; bm.setAttribute('aria-expanded',String(a)); bm.setAttribute('aria-label',a?'Fechar menu':'Abrir menu');});
+  mm.addEventListener('click',function(e){if(e.target.tagName==='A'){mm.hidden=true;bm.setAttribute('aria-expanded','false');}});
+
+  // spotlight
+  document.querySelectorAll('.spot').forEach(function(c){
+    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px');});
+  });
+
+  // fotos em pilha + depoimentos
+  var fotos=[].slice.call(document.querySelectorAll('.pilha .foto'));
+  var depos=[['[Depoimento real de cliente, tirado do destaque Feedbacks]','[Nome · Empresa]'],['[Segundo depoimento: por exemplo, um MEI caminhoneiro]','[Nome · Cidade]'],['[Terceiro depoimento: empresa atendida em Jaci]','[Nome · Empresa]']];
+  var idx=0, txt=document.getElementById('depo-txt'), quem=document.getElementById('depo-quem');
+  function mostrar(n){idx=(n+3)%3; fotos.forEach(function(f,k){f.dataset.pos=String((k-idx+3)%3)}); txt.textContent=depos[idx][0]; quem.textContent=depos[idx][1];}
+  document.getElementById('depo-prox').addEventListener('click',function(){mostrar(idx+1)});
+  document.getElementById('depo-ant').addEventListener('click',function(){mostrar(idx-1)});
+  if(!reduzir) setInterval(function(){if(!document.hidden) mostrar(idx+1)},6000);
+
+  // abas "como começar"
+  var casos={
+    abrir:{t:'Abrir empresa',c:'Abrir minha empresa',p:[['Conversa inicial','Entendemos o que você vai vender ou fazer e onde.'],['Tipo de empresa e regime de impostos','Comparamos MEI, Simples Nacional e Lucro Presumido para o seu caso.'],['CNPJ, inscrições e alvarás','A MCont cuida dos registros. Você só assina.'],['Empresa funcionando','Primeiras guias, nota fiscal e calendário de obrigações.']]},
+    trocar:{t:'Trocar de contador',c:'Quero trocar de contador',p:[['Diagnóstico','Revisamos impostos, folha e pendências da empresa.'],['Transição','Pedimos ao escritório anterior os documentos e arquivos.'],['Acerto de pendências','O que estiver atrasado entra num plano com prazos.'],['Rotina em dia','Você acompanha tudo com a equipe da MCont.']]},
+    mei:{t:'Sou MEI',c:'Quero ajuda com meu MEI',p:[['Situação do CNPJ','Conferimos DAS em atraso e a declaração anual.'],['DAS em dia','Guia todo mês, sem esquecer o vencimento.'],['Limite de faturamento','Avisamos antes de passar do limite do MEI.'],['Hora de crescer','Quando fizer sentido, ajudamos a virar microempresa.']]}
+  };
+  var abas=[].slice.call(document.querySelectorAll('.aba')), fundo=document.getElementById('fundo-aba'), painel=document.getElementById('painel');
+  function moverFundo(b){fundo.style.height=b.offsetHeight+'px'; fundo.style.transform='translateY('+b.offsetTop+'px)';}
+  function escolher(b){
+    abas.forEach(function(a){a.setAttribute('aria-selected',a===b?'true':'false'); a.tabIndex=a===b?0:-1;});
+    var c=casos[b.dataset.caso];
+    document.getElementById('painel-tit').textContent=c.t;
+    document.getElementById('painel-cta').textContent=c.c;
+    document.getElementById('painel-passos').innerHTML=c.p.map(function(x,i){return '<li style="--i:'+i+'"><span class="num">0'+(i+1)+'</span><span><b>'+x[0]+'</b><span>'+x[1]+'</span></span></li>'}).join('');
+    painel.setAttribute('aria-labelledby',b.id);
+    moverFundo(b);
+  }
+  abas.forEach(function(b,k){
+    b.addEventListener('click',function(){escolher(b)});
+    b.addEventListener('keydown',function(e){var d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0; if(d){e.preventDefault(); var n=abas[(k+d+abas.length)%abas.length]; n.focus(); escolher(n);}});
+  });
+  escolher(abas[0]);
+  addEventListener('resize',function(){moverFundo(abas.find(function(a){return a.getAttribute('aria-selected')==='true'}))});
+})();
+</script>
