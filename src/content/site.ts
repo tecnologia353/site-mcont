@@ -91,10 +91,10 @@ export const diferenciais = [
   },
 ];
 
-/** Números da seção "Por que a MCont". Os entre colchetes precisam do dado real. */
+/** Números da seção "Por que a MCont". */
 export const numeros = [
-  { valor: "[00]", rotulo: "anos de experiência" },
-  { valor: "[000+]", rotulo: "empresas atendidas" },
+  { valor: "5", rotulo: "anos de experiência" },
+  { valor: "1.200+", rotulo: "empresas atendidas" },
   { valor: "2", rotulo: "unidades na região" },
 ];
 
