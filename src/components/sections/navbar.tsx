@@ -29,10 +29,10 @@ export function Navbar() {
           <Logo />
         </Link>
 
-        <ul className="hidden gap-1 lg:flex">
+        <ul className="hidden gap-0.5 xl:flex">
           {navegacao.map((item) => (
             <li key={item.href + item.rotulo}>
-              <Link href={item.href} className="block whitespace-nowrap rounded-full px-3.5 py-2.5 text-sm font-semibold text-noite hover:bg-marinho/[0.07]">
+              <Link href={item.href} className="block whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-noite hover:bg-marinho/[0.07]">
                 {item.rotulo}
               </Link>
             </li>
@@ -40,7 +40,7 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Link href={empresa.areaClienteUrl} className="hidden h-[42px] items-center rounded-full bg-nevoa px-[18px] text-sm font-bold text-noite hover:bg-[#dbe3ec] lg:inline-flex">
+          <Link href={empresa.areaClienteUrl} className="hidden h-[42px] items-center whitespace-nowrap rounded-full bg-nevoa px-[18px] text-sm font-bold text-noite hover:bg-[#dbe3ec] xl:inline-flex">
             Área do cliente
           </Link>
           <Link href="#contato" className="hidden h-[42px] items-center whitespace-nowrap rounded-full bg-marinho px-[18px] text-sm font-bold text-white hover:bg-noite sm:inline-flex">
@@ -52,7 +52,7 @@ export function Navbar() {
             aria-expanded={aberto}
             aria-controls="menu-movel"
             aria-label={aberto ? "Fechar menu" : "Abrir menu"}
-            className="grid h-11 w-11 place-items-center rounded-full bg-nevoa text-noite lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full bg-nevoa text-noite xl:hidden"
           >
             {aberto ? <IconeFechar /> : <IconeMenu />}
           </button>
@@ -67,7 +67,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="mx-auto mt-2 max-w-[1080px] rounded-[22px] bg-white/95 p-2.5 shadow-[0_16px_40px_-16px_rgba(13,27,42,.35)] backdrop-blur-xl lg:hidden"
+            className="mx-auto mt-2 max-w-[1080px] rounded-[22px] bg-white/95 p-2.5 shadow-[0_16px_40px_-16px_rgba(13,27,42,.35)] backdrop-blur-xl xl:hidden"
           >
             {[...navegacao, { rotulo: "Área do cliente", href: empresa.areaClienteUrl }].map((item) => (
               <Link key={item.rotulo} href={item.href} onClick={() => setAberto(false)} className="block rounded-bloco px-4 py-3.5 font-semibold text-noite hover:bg-fundo">

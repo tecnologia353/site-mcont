@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { equipe } from "@/content/site";
 import { CabecalhoSecao } from "@/components/ui/secao";
 
@@ -19,8 +20,21 @@ export function Equipe() {
               key={i}
               className={`relative flex aspect-[3/4] items-end overflow-hidden rounded-card p-[18px] text-white transition duration-400 [@media(hover:hover)]:group-hover/equipe:[&:not(:hover)]:scale-[.98] [@media(hover:hover)]:group-hover/equipe:[&:not(:hover)]:blur-[3px] [@media(hover:hover)]:group-hover/equipe:[&:not(:hover)]:saturate-[.6] ${i % 2 ? "bg-[linear-gradient(160deg,#003064,#0d1b2a)]" : "bg-[linear-gradient(160deg,#1f3a5a,#0d1b2a)]"}`}
             >
-              <span className="absolute left-[18px] top-4 text-xs font-semibold text-texto-claro">[FOTO]</span>
-              <div>
+              {m.foto ? (
+                <>
+                  <Image
+                    src={m.foto}
+                    alt={`${m.nome}, ${m.depto}`}
+                    fill
+                    sizes="(min-width: 1024px) 280px, 50vw"
+                    className="object-cover"
+                  />
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(180deg,transparent,rgba(13,27,42,.88))]" />
+                </>
+              ) : (
+                <span className="absolute left-[18px] top-4 text-xs font-semibold text-texto-claro">[FOTO]</span>
+              )}
+              <div className="relative">
                 <b className="block">{m.nome}</b>
                 <small className="flex items-center gap-2 text-[13px] text-[#c9d3df]">
                   <i className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: m.cor }} />

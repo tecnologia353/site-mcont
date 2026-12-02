@@ -32,7 +32,9 @@ Abra http://localhost:3000.
 
 ## Pendências de conteúdo
 
-- Fotos da equipe e das unidades
+- Fotos da equipe e das unidades. As fotos de `public/imagens/*.webp` são imagens comerciais geradas por IA (cenas fictícias, lista em `public/imagens/PRONTO-codex.md`); troque por fotos reais quando houver, em `imagens` no `site.ts`
+- Números da seção "Por que a MCont" (anos de experiência e empresas atendidas)
+- Domínio definitivo: hoje o SEO usa `https://www.mcontcontabil.com.br` (provisório), configurável por `NEXT_PUBLIC_SITE_URL`
 - Depoimentos autorizados (destaque "Feedbacks" do Instagram)
 - Número do WhatsApp, CNPJ e CRC
 - Confirmar endereços (vieram de cadastro público)

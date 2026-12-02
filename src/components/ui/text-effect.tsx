@@ -10,7 +10,7 @@ export function TextEffect({
   texto,
   as: Tag = "h1",
   className = "",
-  destaqueClassName = "text-azul-texto",
+  destaqueClassName = "text-azul",
   id,
 }: {
   texto: string;

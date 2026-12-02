@@ -1,4 +1,4 @@
-/** Cabeçalho padrão de seção: rótulo de editoria + título em DM Serif com trecho em destaque. */
+/** Cabeçalho padrão de seção: rótulo de editoria + título leve em sans com trecho em destaque pela cor. */
 export function CabecalhoSecao({
   rotulo,
   titulo,
@@ -20,8 +20,8 @@ export function CabecalhoSecao({
     <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
       <div className="flex max-w-[640px] flex-col gap-3.5">
         <span className={`rotulo ${escuro ? "text-texto-claro" : ""}`}>{rotulo}</span>
-        <h2 id={id} className={`font-titulo text-[clamp(32px,4.6vw,52px)] font-normal leading-[1.05] tracking-[-0.02em] ${escuro ? "text-white" : "text-marinho"}`}>
-          {titulo} {destaque && <span className={escuro ? "text-dourado" : "text-azul-texto"}>{destaque}</span>}
+        <h2 id={id} className={`font-titulo text-[clamp(32px,4.6vw,52px)] font-normal leading-[1.08] tracking-[-0.035em] ${escuro ? "text-white" : "text-marinho"}`}>
+          {titulo} {destaque && <span className={escuro ? "text-azul-claro" : "text-azul"}>{destaque}</span>}
         </h2>
       </div>
       {apoio && <p className={`max-w-[46ch] ${escuro ? "text-texto-claro" : "text-grafite"}`}>{apoio}</p>}

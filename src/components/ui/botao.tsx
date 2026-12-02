@@ -15,7 +15,7 @@ export function Botao({
   variante = "primario",
   className = "",
   children,
-  externo,
+  externo = href.startsWith("http"),
 }: {
   href: string;
   variante?: Variante;

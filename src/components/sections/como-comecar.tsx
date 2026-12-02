@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { casos } from "@/content/site";
+import { casos, linkWhatsApp } from "@/content/site";
 import { CabecalhoSecao } from "@/components/ui/secao";
 import { Botao } from "@/components/ui/botao";
 import { IconeSeta } from "@/components/ui/icones";
@@ -59,7 +59,7 @@ export function ComoComecar() {
             })}
           </div>
 
-          <div id="painel-caso" role="tabpanel" aria-labelledby={`aba-${caso.id}`} className="flex flex-col gap-5 rounded-[24px] bg-fundo p-[clamp(22px,3vw,36px)]">
+          <div id="painel-caso" role="tabpanel" aria-labelledby={`aba-${caso.id}`} className="flex flex-col gap-5 lg:pt-2">
             <AnimatePresence mode="wait">
               <motion.div
                 key={caso.id}
@@ -69,7 +69,7 @@ export function ComoComecar() {
                 transition={{ duration: 0.3 }}
                 className="flex flex-col gap-5"
               >
-                <h3 className="font-titulo text-[30px] font-normal leading-tight text-marinho">{caso.titulo}</h3>
+                <h3 className="font-titulo text-[30px] font-normal leading-tight tracking-[-0.03em] text-marinho">{caso.titulo}</h3>
                 <ol className="flex flex-col">
                   {caso.passos.map(([t, d], i) => (
                     <li key={t} className="grid grid-cols-[32px_1fr] gap-3.5 border-t border-borda py-3.5 first:border-t-0">
@@ -82,7 +82,7 @@ export function ComoComecar() {
                   ))}
                 </ol>
                 <div>
-                  <Botao href="#contato">{caso.cta}</Botao>
+                  <Botao href={linkWhatsApp(`Olá! Vim pelo site da MCont: ${caso.cta.toLowerCase()}.`)}>{caso.cta}</Botao>
                 </div>
               </motion.div>
             </AnimatePresence>

@@ -17,6 +17,30 @@ export const empresa = {
   areaClienteUrl: "#contato",
 };
 
+/** Texto ainda pendente (entre colchetes)? */
+export const pendente = (valor: string) => valor.trim().startsWith("[");
+
+/**
+ * Link do WhatsApp com mensagem pronta. Enquanto o número for pendência, leva para a seção de contato.
+ */
+export function linkWhatsApp(mensagem = "Olá! Vim pelo site da MCont e gostaria de falar com um contador.") {
+  if (pendente(empresa.whatsapp)) return "/#contato";
+  const numero = empresa.whatsapp.replace(/\D/g, "");
+  return `https://wa.me/55${numero}?text=${encodeURIComponent(mensagem)}`;
+}
+
+/**
+ * Imagens do site. `null` = ainda sem arquivo (mostra o espaço reservado).
+ * Imagens comerciais geradas pelo Codex; trocar por fotos reais da equipe quando houver.
+ */
+export const imagens = {
+  vitrine: "/imagens/vitrine-escritorio.webp" as string | null,
+  atendimento: "/imagens/atendimento-contador.webp" as string | null,
+  conteudoEscala: "/imagens/conteudo-escala-6x1.webp" as string | null,
+  conteudoMei: "/imagens/conteudo-mei-dividas.webp" as string | null,
+  conteudoEvento: "/imagens/conteudo-evento.webp" as string | null,
+};
+
 export const unidades = [
   {
     cidade: "São José do Rio Preto",
@@ -37,7 +61,67 @@ export const navegacao = [
   { rotulo: "Como começar", href: "#comecar" },
   { rotulo: "Equipe", href: "#equipe" },
   { rotulo: "Conteúdos", href: "#conteudos" },
+  { rotulo: "Dúvidas", href: "#duvidas" },
   { rotulo: "Unidades", href: "#contato" },
+];
+
+export const diferenciais = [
+  {
+    titulo: "Atendimento pelo nome",
+    texto: "Você fala com quem conhece a sua empresa, não com um protocolo. Pelo WhatsApp ou pessoalmente.",
+  },
+  {
+    titulo: "Uma equipe por departamento",
+    texto: "Fiscal, contábil, pessoal e societário com especialistas dedicados, conversando entre si.",
+  },
+  {
+    titulo: "Duas unidades na região",
+    texto: "Escritórios em São José do Rio Preto e em Jaci, para quando você preferir sentar e conversar.",
+  },
+  {
+    titulo: "Mudanças explicadas sem juridiquês",
+    texto: "Reforma tributária, escala 6x1, regras do MEI: avisamos o que muda e o que você precisa fazer.",
+  },
+];
+
+/** Números da seção "Por que a MCont". Os entre colchetes precisam do dado real. */
+export const numeros = [
+  { valor: "[00]", rotulo: "anos de experiência" },
+  { valor: "[000+]", rotulo: "empresas atendidas" },
+  { valor: "2", rotulo: "unidades na região" },
+];
+
+export const perguntas = [
+  {
+    pergunta: "Quanto custa a contabilidade da MCont?",
+    resposta:
+      "Depende do regime de impostos, do faturamento, do número de funcionários e do volume de notas. Depois de uma conversa rápida, enviamos uma proposta com o valor fechado, sem surpresas.",
+  },
+  {
+    pergunta: "Como funciona a troca de contador?",
+    resposta:
+      "Você não precisa resolver nada com o escritório anterior. A MCont pede os documentos e arquivos, revisa impostos, folha e pendências, e assume a rotina sem deixar nenhuma obrigação para trás.",
+  },
+  {
+    pergunta: "Quanto tempo leva para abrir uma empresa?",
+    resposta:
+      "Um MEI costuma ficar pronto no mesmo dia. Para outros tipos de empresa, o prazo depende da atividade e da prefeitura por causa de inscrições e alvarás. Na conversa inicial já passamos a estimativa para o seu caso.",
+  },
+  {
+    pergunta: "Sou MEI. Preciso mesmo de contador?",
+    resposta:
+      "A lei não obriga, mas ajuda muito: DAS em dia, declaração anual no prazo e aviso antes de passar do limite de faturamento. E, quando o negócio crescer, ajudamos na mudança para microempresa.",
+  },
+  {
+    pergunta: "Vocês atendem empresas de outras cidades?",
+    resposta:
+      "Sim. Boa parte do atendimento acontece pelo WhatsApp e por meios digitais, então atendemos empresas de toda a região, além das unidades de Rio Preto e Jaci.",
+  },
+  {
+    pergunta: "O que a reforma tributária muda para a minha empresa?",
+    resposta:
+      "Aos poucos, PIS, Cofins, IPI, ICMS e ISS dão lugar à CBS e ao IBS, numa transição que vai até 2033. Os efeitos variam com o regime e o setor. Acompanhamos cada etapa e mostramos o impacto nos seus números.",
+  },
 ];
 
 export const novidade = {
@@ -161,10 +245,10 @@ export const depoimentos = [
 ];
 
 export const equipe = [
-  { nome: "[Nome]", depto: "Fiscal", cor: "var(--color-depto-fiscal)" },
-  { nome: "[Nome]", depto: "Contábil", cor: "var(--color-depto-contabil)" },
-  { nome: "[Nome]", depto: "Pessoal", cor: "var(--color-depto-pessoal)" },
-  { nome: "[Nome]", depto: "Societário", cor: "var(--color-depto-societario)" },
+  { nome: "[Nome]", depto: "Fiscal", cor: "var(--color-depto-fiscal)", foto: "/imagens/equipe-fiscal.webp" as string | null },
+  { nome: "[Nome]", depto: "Contábil", cor: "var(--color-depto-contabil)", foto: "/imagens/equipe-contabil.webp" as string | null },
+  { nome: "[Nome]", depto: "Pessoal", cor: "var(--color-depto-pessoal)", foto: "/imagens/equipe-pessoal.webp" as string | null },
+  { nome: "[Nome]", depto: "Societário", cor: "var(--color-depto-societario)", foto: "/imagens/equipe-societario.webp" as string | null },
 ];
 
 export const conteudos = [
@@ -175,6 +259,7 @@ export const conteudos = [
     titulo: "Entenda a escala 6x1",
     resumo: "Vídeo e resumo para quem tem funcionários.",
     fundo: "noite",
+    imagem: "conteudoEscala",
     href: "#conteudos",
   },
   {
@@ -184,6 +269,7 @@ export const conteudos = [
     titulo: "Proposta de perdão de dívidas do MEI",
     resumo: "O que já foi aprovado e o que ainda depende do Congresso.",
     fundo: "marinho",
+    imagem: "conteudoMei",
     href: "#conteudos",
   },
   {
@@ -193,11 +279,7 @@ export const conteudos = [
     titulo: "Lançamento nacional do livro",
     resumo: "[Resumo do lançamento e participação da MCont]",
     fundo: "ardosia",
+    imagem: "conteudoEvento",
     href: "#conteudos",
   },
 ] as const;
-
-export const radio = {
-  titulo: "A MCont também fala no rádio",
-  texto: "Participações na rádio FM e eventos para empresários da região. [Programa, dia e horário]",
-};

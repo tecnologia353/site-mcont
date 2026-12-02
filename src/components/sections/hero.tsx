@@ -1,68 +1,91 @@
+import Image from "next/image";
 import Link from "next/link";
-import { empresa, novidade, unidades } from "@/content/site";
-import { Aurora } from "@/components/ui/aurora";
+import { empresa, fotosHero, imagens, linkWhatsApp, novidade } from "@/content/site";
+import { Foto } from "@/components/ui/foto";
 import { TextEffect } from "@/components/ui/text-effect";
-import { Botao } from "@/components/ui/botao";
-import { IconePino, IconeSeta, IconeWhatsApp } from "@/components/ui/icones";
-import { TestimonialStack } from "./testimonial-stack";
+import { IconeEscudo, IconeSeta, IconeWhatsApp } from "@/components/ui/icones";
 
+/**
+ * Primeira dobra: foto de cortina de luz azul ao fundo, tudo centralizado.
+ * Título leve em sans; o trecho entre | | se destaca só pela cor azul-clara.
+ */
 export function Hero() {
   return (
-    <section aria-labelledby="h-hero" className="relative isolate -mt-[86px] overflow-hidden bg-[linear-gradient(180deg,#fff_0%,var(--color-fundo)_100%)] pb-[72px] pt-[130px]">
-      <Aurora tom="clara" />
-      <div className="relative z-[2] mx-auto grid max-w-[1200px] items-center gap-12 px-5 lg:grid-cols-[1.1fr_.9fr]">
-        <div className="flex min-w-0 flex-col gap-6">
+    <section
+      aria-labelledby="h-hero"
+      className="relative isolate -mt-[86px] overflow-hidden bg-noite pb-20 pt-[150px] text-white"
+    >
+      {/* fundo: cortina de luz azul */}
+      <Image
+        src="/imagens/hero-fundo.png"
+        alt=""
+        fill
+        preload
+        sizes="100vw"
+        className="pointer-events-none z-0 object-cover object-top"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[55%] bg-[linear-gradient(180deg,transparent,var(--color-noite))]"
+      />
+      <div aria-hidden="true" className="grao z-[1]" />
+
+      <div className="relative z-[2] mx-auto flex max-w-[1200px] flex-col items-center px-5 text-center">
+        <Link
+          href={novidade.href}
+          className="inline-flex max-w-full items-center gap-2.5 rounded-full bg-white/[0.08] py-[7px] pl-3.5 pr-2 text-[13px] font-semibold text-white/85 shadow-[inset_0_0_0_1px_rgba(255,255,255,.18)] backdrop-blur-md transition-colors hover:bg-white/[0.14]"
+        >
+          <span className="min-w-0 truncate">{novidade.texto}</span>
+          <span className="grid h-[26px] w-[26px] flex-none place-items-center rounded-full bg-white text-marinho">
+            <IconeSeta size={14} />
+          </span>
+        </Link>
+
+        <TextEffect
+          id="h-hero"
+          texto="Contabilidade de confiança, |perto de você.|"
+          className="mt-7 max-w-[15ch] font-titulo text-[clamp(42px,7.4vw,92px)] font-normal leading-[1.04] tracking-[-0.04em] text-white"
+          destaqueClassName="text-azul-claro"
+        />
+
+        <p className="mt-6 max-w-[56ch] text-[clamp(16px,1.6vw,19px)] leading-relaxed text-[#c9d3df]">
+          O escritório de contabilidade e assessoria empresarial que atende sua empresa pelo nome, em Rio Preto, em Jaci ou
+          no WhatsApp. <b className="font-semibold text-white">{empresa.valores}</b>
+        </p>
+
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Link
-            href={novidade.href}
-            className="inline-flex max-w-full items-center gap-2.5 self-start rounded-full bg-white/70 py-[7px] pl-3.5 pr-2 text-[13px] font-semibold shadow-[inset_0_0_0_1px_rgba(0,48,100,.12)]"
+            href={linkWhatsApp()}
+            {...(linkWhatsApp().startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className="inline-flex h-[54px] items-center gap-2.5 whitespace-nowrap rounded-full bg-white px-7 text-[15px] font-bold text-noite shadow-[0_12px_30px_-10px_rgba(127,184,230,.6)] transition-colors hover:bg-nevoa"
           >
-            <span className="texto-brilho min-w-0 truncate">{novidade.texto}</span>
-            <span className="grid h-[26px] w-[26px] flex-none place-items-center rounded-full bg-marinho text-white">
-              <IconeSeta size={14} />
-            </span>
+            <IconeWhatsApp />
+            Chamar no WhatsApp
           </Link>
-
-          <TextEffect
-            id="h-hero"
-            texto="Contabilidade de confiança, |perto de você.|"
-            className="font-titulo text-[clamp(44px,7vw,88px)] font-normal leading-none tracking-[-0.015em] text-marinho"
-          />
-
-          <p className="max-w-[46ch] text-lg text-grafite">
-            O escritório de contabilidade e assessoria empresarial que atende sua empresa pelo nome, em Rio Preto, em Jaci ou
-            no WhatsApp. {empresa.valores}
-          </p>
-
-          <div className="flex flex-wrap gap-3">
-            <Botao href="#contato">
-              <IconeWhatsApp />
-              Chamar no WhatsApp
-            </Botao>
-            <Botao href="#servicos" variante="secundario">
-              Ver serviços
-            </Botao>
-          </div>
-
-          <div className="grid max-w-[520px] gap-3 sm:grid-cols-2">
-            {unidades.map((u) => (
-              <a
-                key={u.cidade}
-                href={u.mapa}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-start gap-3 rounded-bloco bg-white/75 px-4 py-3.5 text-[13px] text-grafite shadow-[inset_0_0_0_1px_rgba(13,27,42,.06)] transition-colors hover:bg-white"
-              >
-                <IconePino className="mt-[3px] flex-none text-azul" />
-                <span>
-                  <b className="block text-sm text-noite">{u.cidade}</b>
-                  {u.endereco}
-                </span>
-              </a>
-            ))}
-          </div>
+          <Link
+            href="#servicos"
+            className="inline-flex h-[54px] items-center whitespace-nowrap rounded-full bg-white/[0.07] px-7 text-[15px] font-bold text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,.14)] backdrop-blur-md transition-colors hover:bg-white/[0.13]"
+          >
+            Ver serviços
+          </Link>
         </div>
 
-        <TestimonialStack />
+        <p className="mt-6 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-texto-claro">
+          <IconeEscudo size={15} className="text-azul-claro" />
+          Rio Preto e Jaci · Atendimento pelo WhatsApp
+        </p>
+
+        {/* vitrine: moldura de vidro com a foto */}
+        <div className="mt-16 w-full max-w-[1120px] rounded-[30px] bg-white/[0.06] p-2.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,.14),0_40px_80px_-30px_rgba(0,0,0,.6)] backdrop-blur-md">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] bg-[linear-gradient(160deg,#1f3a5a,#0d1b2a)] sm:aspect-[16/8]">
+            <Foto
+              src={imagens.vitrine}
+              alt="Equipe da MCont conversando com um cliente no escritório"
+              rotulo={fotosHero[0]}
+              sizes="(min-width: 1140px) 1100px, 100vw"
+            />
+          </div>
+        </div>
       </div>
     </section>
   );
