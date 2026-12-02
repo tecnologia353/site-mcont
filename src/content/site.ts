@@ -9,7 +9,7 @@ export const empresa = {
   nomeFormal: "MCONT Assessoria Contábil",
   slogan: "O escritório de contabilidade e assessoria empresarial da sua confiança.",
   valores: "Qualidade, competência, ética e credibilidade.",
-  whatsapp: "[(17) 0000-0000]",
+  whatsapp: "(17) 98808-8430",
   instagram: "@mcontcontabil",
   instagramUrl: "https://www.instagram.com/mcontcontabil/",
   cnpj: "[00.000.000/0001-00]",
@@ -56,14 +56,21 @@ export const unidades = [
   },
 ];
 
-export const navegacao = [
-  { rotulo: "Serviços", href: "#servicos" },
-  { rotulo: "Como começar", href: "#comecar" },
-  { rotulo: "Equipe", href: "#equipe" },
-  { rotulo: "Conteúdos", href: "#conteudos" },
-  { rotulo: "Dúvidas", href: "#duvidas" },
-  { rotulo: "Unidades", href: "#contato" },
+/** Ferramentas gratuitas do site. Cada nova ferramenta entra aqui e aparece no menu e no rodapé. */
+export const ferramentas = [
+  {
+    rotulo: "Calculadora de jornada",
+    descricao: "Horas diurnas e noturnas com hora reduzida",
+    href: "/calculadora-de-jornada",
+  },
 ];
+
+/** Menu principal: Início, Ferramentas (lista suspensa) e Contato. */
+export const navegacao = [
+  { rotulo: "Início", href: "/" },
+  { rotulo: "Ferramentas", itens: ferramentas },
+  { rotulo: "Contato", href: "/#contato" },
+] as const;
 
 export const diferenciais = [
   {

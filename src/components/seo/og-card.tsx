@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { marca } from "@/components/ui/marca-paths";
 
 /** Gera o cartão social da MCont para Open Graph e Twitter/X. */
 export function renderOgImage(size: { width: number; height: number }) {
@@ -27,19 +28,9 @@ export function renderOgImage(size: { width: number; height: number }) {
             alignItems: "center",
           }}
         >
-          <svg width="52" height="44" viewBox="0 0 120 100">
-            <polygon points="8,92 8,18 28,18 54,52 54,78 28,46 28,92" fill="#ffffff" />
-            <rect x="58" y="60" width="8" height="32" fill="#7fb8e6" />
-            <rect x="69" y="48" width="8" height="44" fill="#7fb8e6" />
-            <rect x="80" y="30" width="16" height="62" fill="#ffffff" />
-            <polyline
-              points="10,72 46,42 64,56 100,18"
-              fill="none"
-              stroke="#7fb8e6"
-              strokeWidth="6"
-              strokeLinejoin="round"
-            />
-            <polygon points="86,14 106,10 102,30" fill="#7fb8e6" />
+          <svg width="52" height="48" viewBox="108 46 221 205">
+            <path d={marca.simbolo} fill="#ffffff" />
+            <path d={marca.barras} fill="#7fb8e6" />
           </svg>
           <span
             style={{

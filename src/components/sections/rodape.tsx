@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { empresa, navegacao, servicos, unidades, linkWhatsApp } from "@/content/site";
+import { empresa, ferramentas, navegacao, servicos, unidades, linkWhatsApp } from "@/content/site";
 import { Logo } from "@/components/ui/logo";
 
 export function Rodape() {
@@ -7,19 +7,23 @@ export function Rodape() {
   const colunas = [
     {
       titulo: "Navegação",
-      links: navegacao.map((n) => ({ rotulo: n.rotulo, href: n.href })),
+      links: navegacao.flatMap((n) => ("href" in n ? [{ rotulo: n.rotulo, href: n.href }] : [])),
+    },
+    {
+      titulo: "Ferramentas",
+      links: ferramentas.map((f) => ({ rotulo: f.rotulo, href: f.href })),
     },
     {
       titulo: "Serviços",
-      links: servicos.map((s) => ({ rotulo: s.titulo, href: "#servicos" })),
+      links: servicos.map((s) => ({ rotulo: s.titulo, href: "/#servicos" })),
     },
   ];
 
   return (
     <footer className="bg-noite text-[14px] text-texto-claro">
-      <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 md:grid-cols-2 lg:grid-cols-[1.3fr_.8fr_1fr_1.1fr]">
+      <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 sm:grid-cols-3 lg:grid-cols-[1.3fr_.6fr_.9fr_.9fr_1.1fr]">
         <div className="flex flex-col gap-4">
-          <Link href="#topo" aria-label="MCont, voltar ao início" className="self-start">
+          <Link href="/" aria-label="MCont, voltar ao início" className="self-start">
             <Logo variante="branco" />
           </Link>
           <p className="max-w-[34ch]">{empresa.slogan}</p>
