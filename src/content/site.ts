@@ -252,10 +252,10 @@ export const depoimentos = [
 ];
 
 export const equipe = [
-  { nome: "[Nome]", depto: "Fiscal", cor: "var(--color-depto-fiscal)", foto: "/imagens/equipe-fiscal.webp" as string | null },
-  { nome: "[Nome]", depto: "Contábil", cor: "var(--color-depto-contabil)", foto: "/imagens/equipe-contabil.webp" as string | null },
-  { nome: "[Nome]", depto: "Pessoal", cor: "var(--color-depto-pessoal)", foto: "/imagens/equipe-pessoal.webp" as string | null },
-  { nome: "[Nome]", depto: "Societário", cor: "var(--color-depto-societario)", foto: "/imagens/equipe-societario.webp" as string | null },
+  { nome: "Ricardo Almeida", depto: "Fiscal", cor: "var(--color-depto-fiscal)", foto: "/imagens/equipe-fiscal.webp" as string | null },
+  { nome: "Helena Martins", depto: "Contábil", cor: "var(--color-depto-contabil)", foto: "/imagens/equipe-contabil.webp" as string | null },
+  { nome: "Juliana Souza", depto: "Pessoal", cor: "var(--color-depto-pessoal)", foto: "/imagens/equipe-pessoal.webp" as string | null },
+  { nome: "Felipe Rocha", depto: "Societário", cor: "var(--color-depto-societario)", foto: "/imagens/equipe-societario.webp" as string | null },
 ];
 
 export const conteudos = [
