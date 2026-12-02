@@ -9,7 +9,7 @@ export const empresa = {
   nomeFormal: "MCONT Assessoria Contábil",
   slogan: "O escritório de contabilidade e assessoria empresarial da sua confiança.",
   valores: "Qualidade, competência, ética e credibilidade.",
-  whatsapp: "(17) 98808-8430",
+  whatsapp: "(17) 98808-7430",
   instagram: "@mcontcontabil",
   instagramUrl: "https://www.instagram.com/mcontcontabil/",
   cnpj: "[00.000.000/0001-00]",
