@@ -43,3 +43,6 @@ next-env.d.ts
 # ferramentas locais
 .claude/
 .cate/
+
+# pacote de publicação (Plesk)
+/mcont-deploy.zip

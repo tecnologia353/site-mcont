@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Montserrat, Plus_Jakarta_Sans } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { JsonLd } from "@/components/seo/json-ld";
-import { SITE_URL } from "@/components/seo/site-url";
+import { OG_IMAGE, SITE_URL } from "@/components/seo/site-url";
 import { empresa } from "@/content/site";
 import "./globals.css";
 
@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  // SITE_URL usa domínio provisório definido em src/components/seo/site-url.ts.
+  // SITE_URL definido em src/components/seo/site-url.ts.
   metadataBase: new URL(SITE_URL),
   title: {
     default: tituloPadrao,
@@ -58,11 +58,13 @@ export const metadata: Metadata = {
     siteName: empresa.nomeFormal,
     title: tituloPadrao,
     description: descricaoPadrao,
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: tituloPadrao,
     description: descricaoPadrao,
+    images: [OG_IMAGE],
   },
   robots: {
     index: true,

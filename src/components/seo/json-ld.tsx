@@ -20,7 +20,7 @@ export function JsonLd() {
     return {
       "@type": ["AccountingService", "LocalBusiness"],
       name: `${empresa.nomeFormal} — ${u.curto}`,
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
       hasMap: u.mapa,
       ...(telefone ? { telephone: telefone } : {}),
       address: {
@@ -42,8 +42,8 @@ export function JsonLd() {
     name: empresa.nomeFormal,
     alternateName: empresa.nome,
     description: `${empresa.slogan} ${empresa.valores}`,
-    url: SITE_URL,
-    image: `${SITE_URL}/opengraph-image`,
+    url: `${SITE_URL}/`,
+    image: `${SITE_URL}/og-image.png`,
     ...(telefone ? { telephone: telefone } : {}),
     ...(cnpj ? { taxID: cnpj } : {}),
     ...(crc

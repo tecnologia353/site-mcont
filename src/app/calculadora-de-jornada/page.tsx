@@ -7,6 +7,7 @@ import { Botao } from "@/components/ui/botao";
 import { IconeSeta, IconeWhatsApp } from "@/components/ui/icones";
 import { CalculadoraJornada } from "@/components/calculadora/calculadora-jornada";
 import { linkWhatsApp } from "@/content/site";
+import { OG_IMAGE } from "@/components/seo/site-url";
 
 const descricao =
   "Calcule grátis as horas diurnas e noturnas da jornada de trabalho, com hora noturna reduzida (CLT, art. 73) e prorrogação pela Súmula 60 do TST.";
@@ -14,11 +15,21 @@ const descricao =
 export const metadata: Metadata = {
   title: "Calculadora de jornada diurna e noturna",
   description: descricao,
-  alternates: { canonical: "/calculadora-de-jornada" },
+  alternates: { canonical: "/calculadora-de-jornada/" },
   openGraph: {
-    url: "/calculadora-de-jornada",
+    type: "website",
+    locale: "pt_BR",
+    siteName: "MCONT Assessoria Contábil",
+    url: "/calculadora-de-jornada/",
     title: "Calculadora de jornada diurna e noturna | MCont",
     description: descricao,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Calculadora de jornada diurna e noturna | MCont",
+    description: descricao,
+    images: [OG_IMAGE],
   },
 };
 
