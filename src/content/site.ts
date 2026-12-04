@@ -362,11 +362,15 @@ export const fotosHero = [
   "[FOTO DA UNIDADE DE JACI]",
 ];
 
-export const depoimentos = [
-  { texto: "[Depoimento real de cliente, tirado do destaque Feedbacks]", autor: "[Nome · Empresa]" },
-  { texto: "[Segundo depoimento: por exemplo, um MEI caminhoneiro]", autor: "[Nome · Cidade]" },
-  { texto: "[Terceiro depoimento: empresa atendida em Jaci]", autor: "[Nome · Empresa]" },
-  { texto: "[Quarto depoimento: empresa com funcionários]", autor: "[Nome · Empresa · Cidade]" },
+/**
+ * Depoimentos de clientes. Use só depoimentos reais, com autorização do cliente.
+ * "nota" é de 1 a 5 (estrelas); "cidade" é opcional.
+ */
+export const depoimentos: { texto: string; nome: string; empresa: string; cidade?: string; nota: number }[] = [
+  { texto: "[Depoimento real de cliente, tirado do destaque Feedbacks]", nome: "[Nome do cliente]", empresa: "[Empresa]", nota: 5 },
+  { texto: "[Segundo depoimento: por exemplo, um MEI caminhoneiro]", nome: "[Nome do cliente]", empresa: "[Atividade]", cidade: "[Cidade]", nota: 5 },
+  { texto: "[Terceiro depoimento: empresa atendida em Jaci]", nome: "[Nome do cliente]", empresa: "[Empresa]", cidade: "Jaci", nota: 5 },
+  { texto: "[Quarto depoimento: empresa com funcionários]", nome: "[Nome do cliente]", empresa: "[Empresa]", cidade: "[Cidade]", nota: 5 },
 ];
 
 export const equipe = [

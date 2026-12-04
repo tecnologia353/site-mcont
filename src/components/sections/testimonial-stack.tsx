@@ -64,7 +64,7 @@ export function TestimonialStack() {
           </motion.q>
         </AnimatePresence>
         <div className="mt-3 flex items-center justify-between gap-3 text-[13px] text-grafite">
-          <span>{dep.autor}</span>
+          <span>{[dep.nome, dep.empresa].join(" · ")}</span>
           <span className="flex gap-1.5">
             <button type="button" onClick={() => setIdx((i) => (i - 1 + total) % total)} aria-label="Depoimento anterior" className="grid h-10 w-10 place-items-center rounded-full border border-borda bg-white text-marinho hover:bg-fundo">
               <IconeSeta size={14} className="-scale-x-100" />

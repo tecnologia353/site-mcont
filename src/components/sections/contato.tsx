@@ -26,9 +26,6 @@ export function Contato() {
               <IconeWhatsApp />
               Fale com um contador
             </Botao>
-            <Botao href={empresa.areaClienteUrl} variante="vidro">
-              Área do cliente
-            </Botao>
           </div>
         </div>
         <dl className="flex flex-col rounded-[24px] bg-white/[0.06] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,.12)] backdrop-blur-md">
