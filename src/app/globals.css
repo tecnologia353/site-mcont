@@ -27,7 +27,7 @@
   --color-depto-contabil: #f4d09a;
   --color-depto-pessoal: #7fb8e6;
   --color-depto-societario: #c9d3df;
-  --color-depto-financeiro: #e9a15b;
+  --color-depto-financ  eiro: #e9a15b;
 
   /* tipografia: títulos e texto na mesma sans (títulos leves, destaque só pela cor), Montserrat no logo e números */
   --font-titulo: var(--font-texto), system-ui, sans-serif;
@@ -68,6 +68,36 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 96px;
+  }
+
+  /* barra de rolagem fina, em pílula marinho, sem setas nem trilho aparente */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(0 48 100 / 0.35);
+    background-clip: content-box;
+    border: 3px solid transparent;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-azul);
+  }
+  ::-webkit-scrollbar-button,
+  ::-webkit-scrollbar-corner {
+    display: none;
+    background: transparent;
+  }
+  /* Firefox não lê os seletores acima */
+  @supports (-moz-appearance: none) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: rgb(0 48 100 / 0.35) transparent;
+    }
   }
   body {
     @apply bg-white font-sans text-noite antialiased;

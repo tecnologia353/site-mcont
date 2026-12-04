@@ -81,7 +81,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${texto.variable} ${montserrat.variable}`}>
+    <html lang="pt-BR" data-scroll-behavior="smooth" className={`${texto.variable} ${montserrat.variable}`}>
       <body>
         <JsonLd />
         <Providers>{children}</Providers>

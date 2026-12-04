@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { navegacao, empresa, ferramentas, linkWhatsApp } from "@/content/site";
+import { navegacao, ferramentas, linkWhatsApp } from "@/content/site";
 import { Logo } from "@/components/ui/logo";
 import { IconeFechar, IconeMenu, IconeWhatsApp } from "@/components/ui/icones";
 
 const itemMenu =
-  "flex h-[38px] items-center gap-1.5 whitespace-nowrap rounded-full px-5 text-[14.5px] font-semibold text-noite transition-colors hover:bg-white";
+  "flex h-[38px] items-center gap-1.5 whitespace-nowrap rounded-full px-5 text-[14.5px] font-semibold text-noite transition-colors hover:bg-marinho/[0.05]";
 
 /** Compara caminhos ignorando a barra final ("/ferramentas" = "/ferramentas/"). */
 const semBarra = (c: string) => (c.length > 1 ? c.replace(/\/+$/, "") : c);
@@ -36,23 +36,33 @@ export function Navbar() {
 
   const fechar = () => setAberto(false);
 
+  /** Link para a página em que já estamos: o Next não rola nada, então voltamos ao topo. */
+  const aoClicar = (href: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    fechar();
+    if (href.includes("#") || semBarra(href) !== semBarra(caminho)) return;
+    e.preventDefault();
+    window.history.replaceState(window.history.state, "", href);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <div className="sticky top-3.5 z-50 mt-3.5 px-4 print:hidden">
       <nav
         aria-label="Menu principal"
         className={`mx-auto flex max-w-[1080px] items-center justify-between gap-4 rounded-full lg:grid lg:grid-cols-[1fr_auto_1fr] py-2 pl-[18px] pr-2 shadow-[inset_0_0_0_1px_rgba(13,27,42,.08),0_10px_30px_-14px_rgba(13,27,42,.25)] backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${rolou ? "bg-white/90" : "bg-white/60"}`}
       >
-        <Link href="/" aria-label="MCont, início" className="justify-self-start">
+        <Link href="/" onClick={aoClicar("/")} aria-label="MCont, início" className="justify-self-start">
           <Logo />
         </Link>
 
-        <ul className="hidden items-center gap-1.5 rounded-full bg-marinho/[0.04] p-1 shadow-[inset_0_0_0_1px_rgba(13,27,42,.06)] lg:flex">
+        <ul className="hidden items-center gap-1.5 lg:flex">
           {navegacao.map((item) => (
             <li key={item.rotulo}>
               <Link
                 href={item.href}
+                onClick={aoClicar(item.href)}
                 aria-current={estaAtivo(item.href, caminho) ? "page" : undefined}
-                className={`${itemMenu} aria-[current=page]:bg-white aria-[current=page]:shadow-[0_2px_8px_-3px_rgba(13,27,42,.25)]`}
+                className={`${itemMenu} aria-[current=page]:bg-marinho/[0.07]`}
               >
                 {item.rotulo}
               </Link>
@@ -61,9 +71,6 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center justify-self-end gap-2">
-          <Link href={empresa.areaClienteUrl} className="hidden h-[42px] items-center whitespace-nowrap rounded-full bg-nevoa px-[18px] text-sm font-bold text-noite hover:bg-[#dbe3ec] lg:inline-flex">
-            Área do cliente
-          </Link>
           <a
             href={linkWhatsApp()}
             target="_blank"
@@ -101,16 +108,13 @@ export function Navbar() {
               <Link
                 key={item.rotulo}
                 href={item.href}
-                onClick={fechar}
+                onClick={aoClicar(item.href)}
                 aria-current={estaAtivo(item.href, caminho) ? "page" : undefined}
                 className="block rounded-bloco px-4 py-3.5 font-semibold text-noite hover:bg-fundo aria-[current=page]:bg-fundo"
               >
                 {item.rotulo}
               </Link>
             ))}
-            <Link href={empresa.areaClienteUrl} onClick={fechar} className="block rounded-bloco px-4 py-3.5 font-semibold text-noite hover:bg-fundo">
-              Área do cliente
-            </Link>
           </motion.div>
         )}
       </AnimatePresence>
