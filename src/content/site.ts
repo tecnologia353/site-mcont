@@ -12,8 +12,8 @@ export const empresa = {
   whatsapp: "(17) 98808-7430",
   instagram: "@mcontcontabil",
   instagramUrl: "https://www.instagram.com/mcontcontabil/",
-  cnpj: "[00.000.000/0001-00]",
-  crc: "[número]",
+  cnpj: "42.549.422/0001-60",
+  crc: "SP326028",
   areaClienteUrl: "#contato",
 };
 
