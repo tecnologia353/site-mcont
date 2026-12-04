@@ -162,6 +162,16 @@ export const ferramentas = [
     href: "/calculadora-seguro-desemprego/",
   },
   {
+    rotulo: "Calculadora de salário intermitente",
+    descricao: "Recibo do intermitente com férias, 13º e encargos",
+    resumo:
+      "Calcule o pagamento do trabalhador intermitente por hora ou dia, com DSR, férias com 1/3, 13º proporcional, INSS, IR e FGTS.",
+    area: "Departamento pessoal",
+    selos: ["CLT, art. 452-A", "Tabelas 2026"],
+    icone: "alarme",
+    href: "/calculadora-intermitente/",
+  },
+  {
     rotulo: "IR sobre aluguel",
     descricao: "Imposto retido no aluguel pago por empresa",
     resumo:

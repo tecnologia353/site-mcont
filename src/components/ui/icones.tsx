@@ -78,6 +78,10 @@ export const IconePorcentagem = ({ size = 22, className }: P) => (
   <svg {...base(size)} className={className}><path d="M19 5 5 19" /><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="17.5" r="2.5" /></svg>
 );
 
+export const IconeAlarme = ({ size = 22, className }: P) => (
+  <svg {...base(size)} className={className}><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2M5 3 2 6M22 6l-3-3" /></svg>
+);
+
 const servico: Record<IconeServico, React.ReactNode> = {
   fiscal: <><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></>,
   contabil: <><rect x="4" y="2" width="16" height="20" rx="2" /><path d="M8 6h8M8 10h8M8 14h4" /></>,
