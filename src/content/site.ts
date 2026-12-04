@@ -171,6 +171,16 @@ export const ferramentas = [
     icone: "casa",
     href: "/calculadora-ir-aluguel/",
   },
+  {
+    rotulo: "Calculadora do Simples Nacional",
+    descricao: "DAS do mês, Fator R e limites do Simples",
+    resumo:
+      "Calcule o DAS do mês pelos anexos I a V, veja a alíquota efetiva e os tributos dentro da guia, simule o Fator R e acompanhe o sublimite e o limite do Simples.",
+    area: "Societário e tributário",
+    selos: ["LC 123/2006", "Fator R"],
+    icone: "calculadora",
+    href: "/calculadora-simples-nacional/",
+  },
 ] as const;
 
 /** Menu principal: Início, Ferramentas e Contato. */

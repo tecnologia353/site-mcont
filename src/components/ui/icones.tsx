@@ -70,6 +70,9 @@ export const IconeDocumento = ({ size = 22, className }: P) => (
 export const IconeCalendario = ({ size = 22, className }: P) => (
   <svg {...base(size)} className={className}><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18M8 15h2M14 15h2" /></svg>
 );
+export const IconeCalculadora = ({ size = 22, className }: P) => (
+  <svg {...base(size)} className={className}><rect x="4" y="2" width="16" height="20" rx="2" /><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v4M8 19h.01M12 19h.01" /></svg>
+);
 
 const servico: Record<IconeServico, React.ReactNode> = {
   fiscal: <><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></>,
