@@ -69,6 +69,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.7,
     },
+    {
+      url: `${SITE_URL}/calculadora-rescisao/`,
+      lastModified: "2026-12-04",
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/simulador-aviso-previo/`,
+      lastModified: "2026-12-04",
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
   ];
 }
 

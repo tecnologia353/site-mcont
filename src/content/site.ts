@@ -92,6 +92,26 @@ export const ferramentas = [
     href: "/calculadora-pro-labore/",
   },
   {
+    rotulo: "Calculadora de rescisão",
+    descricao: "Verbas rescisórias, multa do FGTS e prazo",
+    resumo:
+      "Escolha o motivo do desligamento e veja saldo de salário, aviso prévio proporcional, 13º, férias, multa do FGTS, descontos e o prazo de pagamento.",
+    area: "Departamento pessoal",
+    selos: ["7 tipos de desligamento", "Tabelas 2026"],
+    icone: "documento",
+    href: "/calculadora-rescisao/",
+  },
+  {
+    rotulo: "Simulador de aviso prévio",
+    descricao: "Dias de aviso, datas e prazo de pagamento",
+    resumo:
+      "Veja os dias de aviso proporcional, o último dia de trabalho, a data de saída na carteira, o prazo para pagar a rescisão e o efeito da data-base.",
+    area: "Departamento pessoal",
+    selos: ["Lei 12.506/2011", "Data-base"],
+    icone: "calendario",
+    href: "/simulador-aviso-previo/",
+  },
+  {
     rotulo: "Calculadora de férias",
     descricao: "Férias com 1/3, abono e descontos de 2026",
     resumo:

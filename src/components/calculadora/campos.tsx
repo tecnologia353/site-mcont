@@ -381,3 +381,57 @@ export function Nota({ children, tom = "neutro" }: { children: React.ReactNode; 
     </p>
   );
 }
+
+/** Campo de data nativo (valor no formato AAAA-MM-DD). */
+export function CampoData({
+  rotulo,
+  ajuda,
+  valor,
+  onChange,
+}: {
+  rotulo: string;
+  ajuda?: string;
+  valor: string;
+  onChange: (v: string) => void;
+}) {
+  const id = useId();
+  return (
+    <div className="flex flex-col gap-2">
+      <Rotulo htmlFor={id} ajuda={ajuda}>
+        {rotulo}
+      </Rotulo>
+      <input id={id} type="date" value={valor} onChange={(e) => onChange(e.target.value)} className={caixa} />
+    </div>
+  );
+}
+
+/** Lista de seleção nativa, para muitas opções. */
+export function CampoSelecao<T extends string>({
+  rotulo,
+  ajuda,
+  valor,
+  onChange,
+  opcoes,
+}: {
+  rotulo: string;
+  ajuda?: string;
+  valor: T;
+  onChange: (v: T) => void;
+  opcoes: readonly { valor: T; rotulo: string }[];
+}) {
+  const id = useId();
+  return (
+    <div className="flex flex-col gap-2">
+      <Rotulo htmlFor={id} ajuda={ajuda}>
+        {rotulo}
+      </Rotulo>
+      <select id={id} value={valor} onChange={(e) => onChange(e.target.value as T)} className={`${caixa} cursor-pointer`}>
+        {opcoes.map((o) => (
+          <option key={o.valor} value={o.valor}>
+            {o.rotulo}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}

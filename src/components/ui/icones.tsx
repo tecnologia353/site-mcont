@@ -64,6 +64,12 @@ export const IconeCasa = ({ size = 22, className }: P) => (
 export const IconeCronometro = ({ size = 22, className }: P) => (
   <svg {...base(size)} className={className}><circle cx="12" cy="14" r="8" /><path d="M12 10v4l2 2M10 2h4M12 2v4" /></svg>
 );
+export const IconeDocumento = ({ size = 22, className }: P) => (
+  <svg {...base(size)} className={className}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M9 13h6M9 17h6" /></svg>
+);
+export const IconeCalendario = ({ size = 22, className }: P) => (
+  <svg {...base(size)} className={className}><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18M8 15h2M14 15h2" /></svg>
+);
 
 const servico: Record<IconeServico, React.ReactNode> = {
   fiscal: <><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></>,

@@ -5,9 +5,11 @@ import { Rodape } from "@/components/sections/rodape";
 import { WhatsAppFlutuante } from "@/components/ui/whatsapp-flutuante";
 import { Aurora } from "@/components/ui/aurora";
 import {
+  IconeCalendario,
   IconeCarteira,
   IconeCasa,
   IconeCronometro,
+  IconeDocumento,
   IconeEquipe,
   IconeGuardaChuva,
   IconeLampada,
@@ -23,7 +25,7 @@ import { ferramentas, linkWhatsApp } from "@/content/site";
 
 const titulo = "Ferramentas gratuitas | MCont";
 const descricao =
-  "Calculadoras gratuitas da MCont com as regras de 2026: salário líquido, pró-labore, férias, horas extras, custo do funcionário, RPA, seguro-desemprego, IR sobre aluguel e jornada.";
+  "Calculadoras gratuitas da MCont com as regras de 2026: salário líquido, rescisão, aviso prévio, pró-labore, férias, horas extras, custo do funcionário, RPA, seguro-desemprego, IR sobre aluguel e jornada.";
 
 export const metadata: Metadata = {
   title: "Ferramentas gratuitas",
@@ -56,6 +58,8 @@ const icones = {
   recibo: IconeRecibo,
   guardaChuva: IconeGuardaChuva,
   casa: IconeCasa,
+  documento: IconeDocumento,
+  calendario: IconeCalendario,
 } as const;
 
 export default function FerramentasPage() {
