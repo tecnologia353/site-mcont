@@ -31,6 +31,7 @@ export function TestimonialStack() {
   }, [reduzir, total]);
 
   const dep = depoimentos[idx % depoimentos.length];
+  if (!dep) return null;
 
   return (
     <div className="relative mx-auto h-[460px] w-full max-w-[420px]" role="region" aria-label="Depoimentos de clientes">

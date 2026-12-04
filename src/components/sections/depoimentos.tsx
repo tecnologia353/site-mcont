@@ -35,6 +35,8 @@ function Estrelas({ nota }: { nota: number }) {
 
 /** Mural de depoimentos rolando (Infinite Moving Cards, do Aceternity). */
 export function Depoimentos() {
+  if (depoimentos.length === 0) return null;
+
   return (
     <section aria-labelledby="h-depo" className="py-[clamp(64px,9vw,112px)]">
       <div className="mx-auto max-w-[1200px] px-5">
