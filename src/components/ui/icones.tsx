@@ -33,6 +33,18 @@ export const IconeMenu = ({ size = 20, className }: P) => (
 export const IconeFechar = ({ size = 20, className }: P) => (
   <svg {...base(size)} strokeWidth={2} className={className}><path d="M6 6l12 12M18 6 6 18" /></svg>
 );
+export const IconeRelogio = ({ size = 22, className }: P) => (
+  <svg {...base(size)} className={className}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+);
+export const IconeCarteira = ({ size = 22, className }: P) => (
+  <svg {...base(size)} className={className}><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5" /><path d="M16 14h.01" /></svg>
+);
+export const IconeMaleta = ({ size = 22, className }: P) => (
+  <svg {...base(size)} className={className}><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20" /></svg>
+);
+export const IconeLampada = ({ size = 22, className }: P) => (
+  <svg {...base(size)} className={className}><path d="M9 18h6M10 22h4" /><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z" /></svg>
+);
 
 const servico: Record<IconeServico, React.ReactNode> = {
   fiscal: <><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></>,

@@ -56,19 +56,47 @@ export const unidades = [
   },
 ];
 
-/** Ferramentas gratuitas do site. Cada nova ferramenta entra aqui e aparece no menu e no rodapé. */
+/**
+ * Ferramentas gratuitas do site. Cada nova ferramenta entra aqui e aparece
+ * automaticamente na página /ferramentas/ e no rodapé.
+ */
 export const ferramentas = [
   {
     rotulo: "Calculadora de jornada",
     descricao: "Horas diurnas e noturnas com hora reduzida",
-    href: "/calculadora-de-jornada",
+    resumo:
+      "Informe entrada, intervalo e saída de cada dia e veja as horas diurnas e noturnas já convertidas pela hora reduzida de 52min30s, com totais da semana e do mês.",
+    area: "Departamento pessoal",
+    selos: ["CLT, art. 73", "Súmula 60 do TST"],
+    icone: "relogio",
+    href: "/calculadora-de-jornada/",
   },
-];
+  {
+    rotulo: "Calculadora de salário líquido",
+    descricao: "Salário com descontos de INSS e IR 2026",
+    resumo:
+      "Informe o salário bruto e veja o valor líquido com INSS, Imposto de Renda, dependentes e vale-transporte, já com a isenção até R$ 5 mil de 2026.",
+    area: "Departamento pessoal",
+    selos: ["Tabelas 2026", "Lei 15.270/2025"],
+    icone: "carteira",
+    href: "/calculadora-salario-liquido/",
+  },
+  {
+    rotulo: "Calculadora de pró-labore",
+    descricao: "Pró-labore líquido do sócio e custo para a empresa",
+    resumo:
+      "Calcule o pró-labore líquido do sócio com INSS de 11% e Imposto de Renda de 2026, e veja quanto ele custa para a empresa no seu regime tributário.",
+    area: "Societário e tributário",
+    selos: ["INSS 11%", "Tabelas 2026"],
+    icone: "maleta",
+    href: "/calculadora-pro-labore/",
+  },
+] as const;
 
-/** Menu principal: Início, Ferramentas (lista suspensa) e Contato. */
+/** Menu principal: Início, Ferramentas e Contato. */
 export const navegacao = [
   { rotulo: "Início", href: "/" },
-  { rotulo: "Ferramentas", itens: ferramentas },
+  { rotulo: "Ferramentas", href: "/ferramentas/" },
   { rotulo: "Contato", href: "/#contato" },
 ] as const;
 

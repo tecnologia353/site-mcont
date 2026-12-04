@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Navbar } from "@/components/sections/navbar";
 import { Rodape } from "@/components/sections/rodape";
 import { WhatsAppFlutuante } from "@/components/ui/whatsapp-flutuante";
@@ -73,7 +74,12 @@ export default function CalculadoraDeJornadaPage() {
         >
           <Aurora tom="noite" />
           <div className="relative z-[2] mx-auto flex max-w-[1200px] flex-col items-start px-5">
-            <span className="rotulo text-texto-claro">Ferramentas · Departamento pessoal</span>
+            <span className="rotulo text-texto-claro">
+              <Link href="/ferramentas/" className="underline-offset-4 transition-colors hover:text-white hover:underline">
+                Ferramentas
+              </Link>
+              · Departamento pessoal
+            </span>
             <h1
               id="h-calc"
               className="mt-4 max-w-[18ch] font-titulo text-[clamp(38px,6vw,72px)] font-normal leading-[1.05] tracking-[-0.04em]"

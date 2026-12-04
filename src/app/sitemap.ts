@@ -10,6 +10,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${SITE_URL}/ferramentas/`,
+      lastModified: "2026-12-03",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/calculadora-salario-liquido/`,
+      lastModified: "2026-12-03",
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/calculadora-pro-labore/`,
+      lastModified: "2026-12-03",
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
       url: `${SITE_URL}/calculadora-de-jornada/`,
       lastModified: "2026-12-02",
       changeFrequency: "yearly",
