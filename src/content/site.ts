@@ -182,6 +182,16 @@ export const ferramentas = [
     href: "/calculadora-ir-aluguel/",
   },
   {
+    rotulo: "IRPF mínimo e dividendos",
+    descricao: "Tributação mínima de altas rendas e retenção de 10%",
+    resumo:
+      "Simule o IRPF mínimo de quem ganha mais de R$ 600 mil por ano, a retenção de 10% sobre dividendos acima de R$ 50 mil por mês e o redutor de 34%.",
+    area: "Imposto de Renda",
+    selos: ["Lei 15.270/2025", "Declaração 2027"],
+    icone: "moedas",
+    href: "/calculadora-irpf-minimo/",
+  },
+  {
     rotulo: "Calculadora do Simples Nacional",
     descricao: "DAS do mês, Fator R e limites do Simples",
     resumo:

@@ -82,6 +82,10 @@ export const IconeAlarme = ({ size = 22, className }: P) => (
   <svg {...base(size)} className={className}><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2M5 3 2 6M22 6l-3-3" /></svg>
 );
 
+export const IconeMoedas = ({ size = 22, className }: P) => (
+  <svg {...base(size)} className={className}><ellipse cx="9" cy="6" rx="6" ry="3" /><path d="M3 6v4c0 1.66 2.69 3 6 3s6-1.34 6-3V6" /><path d="M3 10v4c0 1.66 2.69 3 6 3 1.1 0 2.13-.15 3-.4" /><ellipse cx="17" cy="15" rx="4.5" ry="2.2" /><path d="M12.5 15v3c0 1.2 2 2.2 4.5 2.2s4.5-1 4.5-2.2v-3" /></svg>
+);
+
 const servico: Record<IconeServico, React.ReactNode> = {
   fiscal: <><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></>,
   contabil: <><rect x="4" y="2" width="16" height="20" rx="2" /><path d="M8 6h8M8 10h8M8 14h4" /></>,

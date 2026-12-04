@@ -8,6 +8,7 @@ import {
   IconeCalculadora,
   IconePorcentagem,
   IconeAlarme,
+  IconeMoedas,
   IconeCalendario,
   IconeCarteira,
   IconeCasa,
@@ -28,7 +29,7 @@ import { ferramentas, linkWhatsApp } from "@/content/site";
 
 const titulo = "Ferramentas gratuitas | MCont";
 const descricao =
-  "Calculadoras gratuitas da MCont com as regras de 2026: salário líquido, rescisão, aviso prévio, pró-labore, férias, horas extras, custo do funcionário, RPA, seguro-desemprego, salário intermitente, IR sobre aluguel, Simples Nacional, Lucro Presumido e jornada.";
+  "Calculadoras gratuitas da MCont com as regras de 2026: salário líquido, rescisão, aviso prévio, pró-labore, férias, horas extras, custo do funcionário, RPA, seguro-desemprego, salário intermitente, IR sobre aluguel, IRPF mínimo, Simples Nacional, Lucro Presumido e jornada.";
 
 export const metadata: Metadata = {
   title: "Ferramentas gratuitas",
@@ -66,6 +67,7 @@ const icones = {
   calculadora: IconeCalculadora,
   porcentagem: IconePorcentagem,
   alarme: IconeAlarme,
+  moedas: IconeMoedas,
 } as const;
 
 export default function FerramentasPage() {
