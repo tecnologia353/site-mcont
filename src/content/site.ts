@@ -181,6 +181,16 @@ export const ferramentas = [
     icone: "calculadora",
     href: "/calculadora-simples-nacional/",
   },
+  {
+    rotulo: "Calculadora do Lucro Presumido",
+    descricao: "IRPJ, CSLL, PIS e Cofins com o acréscimo da LC 224",
+    resumo:
+      "Calcule os impostos do trimestre no Lucro Presumido, com o acréscimo na presunção para receitas acima de R$ 5 milhões (LC 224/2025 em 2026 e LC 239/2026 em 2027).",
+    area: "Societário e tributário",
+    selos: ["LC 224/2025", "LC 239/2026"],
+    icone: "porcentagem",
+    href: "/calculadora-lucro-presumido/",
+  },
 ] as const;
 
 /** Menu principal: Início, Ferramentas e Contato. */

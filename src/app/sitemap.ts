@@ -87,6 +87,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.7,
     },
+    {
+      url: `${SITE_URL}/calculadora-lucro-presumido/`,
+      lastModified: "2026-12-04",
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
   ];
 }
 
