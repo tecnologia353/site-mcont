@@ -91,6 +91,66 @@ export const ferramentas = [
     icone: "maleta",
     href: "/calculadora-pro-labore/",
   },
+  {
+    rotulo: "Calculadora de férias",
+    descricao: "Férias com 1/3, abono e descontos de 2026",
+    resumo:
+      "Calcule o recibo de férias com 1/3 constitucional, venda de 10 dias, adiantamento do 13º e os descontos de INSS e Imposto de Renda de 2026.",
+    area: "Departamento pessoal",
+    selos: ["CLT, arts. 129 a 145", "Tabelas 2026"],
+    icone: "sol",
+    href: "/calculadora-de-ferias/",
+  },
+  {
+    rotulo: "Calculadora de horas extras",
+    descricao: "Horas extras, adicional noturno e DSR",
+    resumo:
+      "Informe o salário e as horas do mês e veja o valor das horas extras de 50% e 100%, do adicional noturno com hora reduzida e do reflexo no DSR.",
+    area: "Departamento pessoal",
+    selos: ["CLT, arts. 59 e 73", "Súmula 172 do TST"],
+    icone: "cronometro",
+    href: "/calculadora-horas-extras/",
+  },
+  {
+    rotulo: "Custo do funcionário",
+    descricao: "Quanto custa um empregado CLT para a empresa",
+    resumo:
+      "Veja o custo mensal e anual de um empregado com FGTS, INSS patronal, RAT, terceiros, provisões de 13º e férias e benefícios, no regime da sua empresa.",
+    area: "Departamento pessoal",
+    selos: ["Simples, Presumido e Real", "Provisões"],
+    icone: "equipe",
+    href: "/calculadora-custo-funcionario/",
+  },
+  {
+    rotulo: "Calculadora de RPA",
+    descricao: "Pagamento a autônomo com INSS, IR e ISS",
+    resumo:
+      "Calcule o Recibo de Pagamento a Autônomo com INSS de 11%, IRRF de 2026, ISS e SEST/SENAT, do bruto para o líquido ou do líquido para o bruto.",
+    area: "Departamento pessoal",
+    selos: ["INSS 11%", "Cálculo reverso"],
+    icone: "recibo",
+    href: "/calculadora-rpa/",
+  },
+  {
+    rotulo: "Calculadora de seguro-desemprego",
+    descricao: "Valor e número de parcelas em 2026",
+    resumo:
+      "Informe os últimos salários e o tempo de trabalho e veja o valor de cada parcela e quantas parcelas você deve receber, com a tabela de 2026.",
+    area: "Departamento pessoal",
+    selos: ["Tabela 2026", "Lei 7.998/90"],
+    icone: "guardaChuva",
+    href: "/calculadora-seguro-desemprego/",
+  },
+  {
+    rotulo: "IR sobre aluguel",
+    descricao: "Imposto retido no aluguel pago por empresa",
+    resumo:
+      "Calcule o Imposto de Renda que a empresa inquilina deve reter do aluguel pago a pessoa física, com despesas dedutíveis e a isenção até R$ 5 mil.",
+    area: "Imposto de Renda",
+    selos: ["DARF 3208", "Lei 15.270/2025"],
+    icone: "casa",
+    href: "/calculadora-ir-aluguel/",
+  },
 ] as const;
 
 /** Menu principal: Início, Ferramentas e Contato. */

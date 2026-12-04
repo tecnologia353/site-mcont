@@ -10,6 +10,8 @@
 
 export const TABELAS = {
   ano: 2026,
+  /** Salário mínimo nacional (Decreto de janeiro de 2026). */
+  salarioMinimo: 1621.0,
   /** INSS de empregados: alíquotas progressivas por faixa do salário de contribuição. */
   inssEmpregado: [
     { ate: 1621.0, aliquota: 0.075 },

@@ -4,13 +4,26 @@ import { Navbar } from "@/components/sections/navbar";
 import { Rodape } from "@/components/sections/rodape";
 import { WhatsAppFlutuante } from "@/components/ui/whatsapp-flutuante";
 import { Aurora } from "@/components/ui/aurora";
-import { IconeCarteira, IconeLampada, IconeMaleta, IconeRelogio, IconeSeta, IconeWhatsApp } from "@/components/ui/icones";
+import {
+  IconeCarteira,
+  IconeCasa,
+  IconeCronometro,
+  IconeEquipe,
+  IconeGuardaChuva,
+  IconeLampada,
+  IconeMaleta,
+  IconeRecibo,
+  IconeRelogio,
+  IconeSeta,
+  IconeSol,
+  IconeWhatsApp,
+} from "@/components/ui/icones";
 import { OG_IMAGE } from "@/components/seo/site-url";
 import { ferramentas, linkWhatsApp } from "@/content/site";
 
 const titulo = "Ferramentas gratuitas | MCont";
 const descricao =
-  "Ferramentas gratuitas da MCont para empresários e departamento pessoal: salário líquido, pró-labore e jornada de trabalho com as regras de 2026, sem cadastro.";
+  "Calculadoras gratuitas da MCont com as regras de 2026: salário líquido, pró-labore, férias, horas extras, custo do funcionário, RPA, seguro-desemprego, IR sobre aluguel e jornada.";
 
 export const metadata: Metadata = {
   title: "Ferramentas gratuitas",
@@ -33,7 +46,17 @@ export const metadata: Metadata = {
   },
 };
 
-const icones = { relogio: IconeRelogio, carteira: IconeCarteira, maleta: IconeMaleta } as const;
+const icones = {
+  relogio: IconeRelogio,
+  carteira: IconeCarteira,
+  maleta: IconeMaleta,
+  sol: IconeSol,
+  cronometro: IconeCronometro,
+  equipe: IconeEquipe,
+  recibo: IconeRecibo,
+  guardaChuva: IconeGuardaChuva,
+  casa: IconeCasa,
+} as const;
 
 export default function FerramentasPage() {
   const sugestao = linkWhatsApp("Olá! Vi as ferramentas no site da MCont e queria sugerir uma nova.");

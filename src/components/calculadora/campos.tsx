@@ -197,3 +197,187 @@ export function Destaque({ rotulo, valor, apoio }: { rotulo: string; valor: numb
     </div>
   );
 }
+
+/** Campo numérico simples (dias, horas, percentuais) com sufixo opcional. */
+export function CampoNumero({
+  rotulo,
+  ajuda,
+  valor,
+  onChange,
+  sufixo,
+  min = 0,
+  max,
+  passo = 1,
+}: {
+  rotulo: string;
+  ajuda?: string;
+  valor: number;
+  onChange: (v: number) => void;
+  sufixo?: string;
+  min?: number;
+  max?: number;
+  passo?: number;
+}) {
+  const id = useId();
+  return (
+    <div className="flex flex-col gap-2">
+      <Rotulo htmlFor={id} ajuda={ajuda}>
+        {rotulo}
+      </Rotulo>
+      <div className="relative">
+        <input
+          id={id}
+          type="number"
+          inputMode="decimal"
+          min={min}
+          max={max}
+          step={passo}
+          value={Number.isFinite(valor) ? valor : 0}
+          onChange={(e) => {
+            const n = Number(e.target.value.replace(",", "."));
+            const limpo = Number.isFinite(n) ? n : 0;
+            onChange(Math.min(max ?? Infinity, Math.max(min, limpo)));
+          }}
+          className={`${caixa} ${sufixo ? "pr-16" : ""}`}
+        />
+        {sufixo && (
+          <span aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[13px] font-semibold text-grafite">
+            {sufixo}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Converte "10:30", "10h30" ou "10,5" em horas decimais (10,5). */
+export function lerHoras(texto: string): number {
+  const t = texto.trim();
+  if (!t) return 0;
+  const hm = t.match(/^(\d+)\s*[:h]\s*(\d{0,2})$/i);
+  if (hm) return Number(hm[1]) + Math.min(59, Number(hm[2] || 0)) / 60;
+  const n = Number(t.replace(",", "."));
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
+export const formatarHoras = (h: number) => {
+  const min = Math.round(h * 60);
+  return `${Math.floor(min / 60)}h${String(min % 60).padStart(2, "0")}`;
+};
+
+/** Campo de horas no formato hh:mm (aceita também decimal). */
+export function CampoHoras({
+  rotulo,
+  ajuda,
+  valor,
+  onChange,
+}: {
+  rotulo: string;
+  ajuda?: string;
+  valor: string;
+  onChange: (v: string) => void;
+}) {
+  const id = useId();
+  return (
+    <div className="flex flex-col gap-2">
+      <Rotulo htmlFor={id} ajuda={ajuda}>
+        {rotulo}
+      </Rotulo>
+      <input
+        id={id}
+        type="text"
+        inputMode="numeric"
+        autoComplete="off"
+        placeholder="00:00"
+        value={valor}
+        onChange={(e) => onChange(e.target.value)}
+        onBlur={(e) => {
+          const h = lerHoras(e.target.value);
+          if (!h) return onChange("");
+          const min = Math.round(h * 60);
+          onChange(`${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`);
+        }}
+        className={caixa}
+      />
+    </div>
+  );
+}
+
+/** Grupo de opções exclusivas, em botões lado a lado. */
+export function Opcoes<T extends string>({
+  rotulo,
+  ajuda,
+  valor,
+  onChange,
+  opcoes,
+}: {
+  rotulo: string;
+  ajuda?: string;
+  valor: T;
+  onChange: (v: T) => void;
+  opcoes: readonly { valor: T; rotulo: string }[];
+}) {
+  const id = useId();
+  return (
+    <div role="radiogroup" aria-labelledby={id} className="flex flex-col gap-2">
+      <span className="flex flex-col gap-0.5">
+        <span id={id} className="text-[13.5px] font-bold text-noite">
+          {rotulo}
+        </span>
+        {ajuda && <span className="text-[12.5px] leading-snug text-grafite">{ajuda}</span>}
+      </span>
+      <div className="flex flex-wrap gap-1.5 rounded-item bg-fundo p-1.5 shadow-[inset_0_0_0_1px_var(--color-borda)]">
+        {opcoes.map((o) => {
+          const ativo = o.valor === valor;
+          return (
+            <button
+              key={o.valor}
+              type="button"
+              role="radio"
+              aria-checked={ativo}
+              onClick={() => onChange(o.valor)}
+              className={`min-h-10 flex-1 whitespace-nowrap rounded-[10px] px-3 text-[13.5px] font-bold transition-colors duration-200 ${
+                ativo ? "bg-marinho text-white" : "text-noite hover:bg-nevoa"
+              }`}
+            >
+              {o.rotulo}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/** Bloco "Como o cálculo foi feito", recolhido por padrão. */
+export function ComoCalculado({ children }: { children: React.ReactNode }) {
+  return (
+    <details className="mt-4 rounded-item bg-fundo px-4 py-3 text-[13.5px] text-grafite">
+      <summary className="cursor-pointer font-bold text-noite marker:text-azul">Como o cálculo foi feito</summary>
+      <div className="mt-3 flex flex-col gap-3 leading-relaxed">{children}</div>
+    </details>
+  );
+}
+
+/** Quadro secundário com título e linhas (ex.: custo para a empresa). */
+export function Quadro({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+  return (
+    <div className="mt-4 rounded-item bg-fundo px-4 py-3">
+      <span className="rotulo">{titulo}</span>
+      <dl className="mt-1">{children}</dl>
+    </div>
+  );
+}
+
+/** Aviso curto dentro do demonstrativo. */
+export function Nota({ children, tom = "neutro" }: { children: React.ReactNode; tom?: "neutro" | "alerta" }) {
+  return (
+    <p
+      className={`mt-4 rounded-item px-4 py-3 text-[13px] leading-relaxed ${
+        tom === "alerta" ? "bg-[#fdf1e7] text-[#7a3d0c]" : "bg-fundo text-grafite"
+      }`}
+    >
+      {children}
+    </p>
+  );
+}

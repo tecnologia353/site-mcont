@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/ferramentas/`,
-      lastModified: "2026-12-03",
+      lastModified: "2026-12-04",
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -30,6 +30,42 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${SITE_URL}/calculadora-de-jornada/`,
       lastModified: "2026-12-02",
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/calculadora-de-ferias/`,
+      lastModified: "2026-12-04",
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/calculadora-horas-extras/`,
+      lastModified: "2026-12-04",
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/calculadora-custo-funcionario/`,
+      lastModified: "2026-12-04",
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/calculadora-rpa/`,
+      lastModified: "2026-12-04",
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/calculadora-seguro-desemprego/`,
+      lastModified: "2026-12-04",
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/calculadora-ir-aluguel/`,
+      lastModified: "2026-12-04",
       changeFrequency: "yearly",
       priority: 0.7,
     },
