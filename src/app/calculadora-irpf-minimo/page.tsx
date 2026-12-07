@@ -39,6 +39,7 @@ const regras = [
 export default function Page() {
   return (
     <PaginaFerramenta
+      caminho="/calculadora-irpf-minimo/"
       area="Imposto de Renda"
       titulo="Calculadora do"
       destaque="IRPF mínimo."

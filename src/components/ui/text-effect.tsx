@@ -14,7 +14,7 @@ export function TextEffect({
   id,
 }: {
   texto: string;
-  as?: "h1" | "h2";
+  as?: "h1" | "h2" | "span";
   className?: string;
   destaqueClassName?: string;
   id?: string;
@@ -27,17 +27,16 @@ export function TextEffect({
     <MotionTag
       id={id}
       className={className}
-      aria-label={texto.replace(/\|/g, "")}
       initial="oculto"
       animate="visivel"
       variants={{ visivel: { transition: { staggerChildren: 0.07, delayChildren: 0.15 } } }}
     >
+      {/* as palavras ficam no texto normal (lido por buscadores e leitores de tela uma vez só) */}
       {partes.map((parte, k) => {
         const palavras = parte.split(/(\s+)/).map((p, j) =>
           p.trim() ? (
             <motion.span
               key={`${k}-${j}`}
-              aria-hidden="true"
               className="inline-block"
               custom={i++}
               variants={{

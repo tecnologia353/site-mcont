@@ -40,6 +40,7 @@ const regras = [
 export default function Page() {
   return (
     <PaginaFerramenta
+      caminho="/calculadora-seguro-desemprego/"
       area="Departamento pessoal"
       titulo="Calculadora de"
       destaque={`seguro-desemprego ${SEGURO.ano}.`}

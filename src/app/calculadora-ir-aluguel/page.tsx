@@ -39,6 +39,7 @@ const regras = [
 export default function Page() {
   return (
     <PaginaFerramenta
+      caminho="/calculadora-ir-aluguel/"
       area="Imposto de Renda"
       titulo="Calculadora de IR"
       destaque={`sobre aluguel ${TABELAS.ano}.`}

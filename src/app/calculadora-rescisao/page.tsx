@@ -39,6 +39,7 @@ const regras = [
 export default function Page() {
   return (
     <PaginaFerramenta
+      caminho="/calculadora-rescisao/"
       area="Departamento pessoal"
       titulo="Calculadora de"
       destaque={`rescisão ${TABELAS.ano}.`}

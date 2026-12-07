@@ -39,6 +39,7 @@ const regras = [
 export default function Page() {
   return (
     <PaginaFerramenta
+      caminho="/calculadora-custo-funcionario/"
       area="Departamento pessoal"
       titulo="Quanto custa"
       destaque="um funcionário?"

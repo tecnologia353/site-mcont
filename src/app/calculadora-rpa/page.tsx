@@ -39,6 +39,7 @@ const regras = [
 export default function Page() {
   return (
     <PaginaFerramenta
+      caminho="/calculadora-rpa/"
       area="Departamento pessoal"
       titulo="Calculadora de"
       destaque={`RPA ${TABELAS.ano}.`}
