@@ -27,6 +27,9 @@ export const IconeEscudo = ({ size = 16, className }: P) => (
 export const IconePino = ({ size = 16, className }: P) => (
   <svg {...base(size)} className={className}><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></svg>
 );
+export const IconeInstagram = ({ size = 18, className }: P) => (
+  <svg {...base(size)} className={className}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg>
+);
 export const IconeMenu = ({ size = 20, className }: P) => (
   <svg {...base(size)} strokeWidth={2} className={className}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
 );
