@@ -39,6 +39,7 @@ const regras = [
 export default function Page() {
   return (
     <PaginaFerramenta
+      caminho="/calculadora-pro-labore/"
       area="Societário e tributário"
       titulo="Calculadora de"
       destaque={`pró-labore ${TABELAS.ano}.`}

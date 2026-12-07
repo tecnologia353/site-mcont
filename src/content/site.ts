@@ -15,6 +15,11 @@ export const empresa = {
   cnpj: "42.549.422/0001-60",
   crc: "SP326028",
   areaClienteUrl: "#contato",
+  /**
+   * Link do Perfil da Empresa no Google (Google Maps). Quando existir, entra nos dados
+   * estruturados (sameAs) e ajuda o Google a ligar o site ao perfil. Vazio = ainda não cadastrado.
+   */
+  perfilGoogleUrl: "",
 };
 
 /** Texto ainda pendente (entre colchetes)? */
@@ -43,12 +48,16 @@ export const unidades = [
     cidade: "São José do Rio Preto",
     curto: "Rio Preto",
     endereco: "Rua Santos Dumont, 107",
+    bairro: "Vila Ercília",
+    cep: "15013-100",
     mapa: "https://www.google.com/maps/search/?api=1&query=Rua+Santos+Dumont+107+S%C3%A3o+Jos%C3%A9+do+Rio+Preto",
   },
   {
     cidade: "Jaci",
     curto: "Jaci",
     endereco: "Rua São Benedito, 531, Centro",
+    bairro: "Centro",
+    cep: "15155-000",
     mapa: "https://www.google.com/maps/search/?api=1&query=Rua+S%C3%A3o+Benedito+531+Jaci+SP",
   },
 ];

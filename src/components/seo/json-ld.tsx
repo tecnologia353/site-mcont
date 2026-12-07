@@ -26,6 +26,7 @@ export function JsonLd() {
       address: {
         "@type": "PostalAddress",
         ...(endereco ? { streetAddress: endereco } : {}),
+        ...(u.cep ? { postalCode: u.cep } : {}),
         addressLocality: u.cidade,
         addressRegion: "SP",
         addressCountry: "BR",
@@ -44,6 +45,7 @@ export function JsonLd() {
     description: `${empresa.slogan} ${empresa.valores}`,
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/og-image.png`,
+    logo: `${SITE_URL}/marca/logo-mcont.png`,
     ...(telefone ? { telephone: telefone } : {}),
     ...(cnpj ? { taxID: cnpj } : {}),
     ...(crc
@@ -71,7 +73,7 @@ export function JsonLd() {
         name: "Região Metropolitana de São José do Rio Preto",
       },
     ],
-    sameAs: [empresa.instagramUrl],
+    sameAs: [empresa.instagramUrl, valorReal(empresa.perfilGoogleUrl)].filter(Boolean),
     makesOffer: servicos.map((servico) => ({
       "@type": "Offer",
       itemOffered: {
@@ -82,11 +84,23 @@ export function JsonLd() {
     })),
   };
 
+  // Nome do site nos resultados de busca ("MCont" em vez do domínio).
+  const site = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#site`,
+    name: empresa.nome,
+    alternateName: [empresa.nomeFormal, "MCONT"],
+    url: `${SITE_URL}/`,
+    inLanguage: "pt-BR",
+    publisher: { "@id": `${SITE_URL}/#organizacao` },
+  };
+
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        __html: JSON.stringify([jsonLd, site]).replace(/</g, "\\u003c"),
       }}
     />
   );

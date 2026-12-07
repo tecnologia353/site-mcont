@@ -17,7 +17,7 @@ export function Hero() {
     >
       {/* fundo: cortina de luz azul */}
       <Image
-        src="/imagens/hero-fundo.png"
+        src="/imagens/hero-fundo.webp"
         alt=""
         fill
         preload
@@ -41,12 +41,17 @@ export function Hero() {
           </span>
         </Link>
 
-        <TextEffect
-          id="h-hero"
-          texto="Contabilidade de confiança, |perto de você.|"
-          className="mt-7 max-w-[15ch] font-titulo text-[clamp(42px,7.4vw,92px)] font-normal leading-[1.04] tracking-[-0.04em] text-white"
-          destaqueClassName="text-azul-claro"
-        />
+        <h1 id="h-hero" className="mt-7 flex flex-col items-center">
+          <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-texto-claro sm:text-[13px]">
+            Contabilidade em São José do Rio Preto e Jaci
+          </span>
+          <TextEffect
+            as="span"
+            texto="Contabilidade de confiança, |perto de você.|"
+            className="mt-4 block max-w-[15ch] font-titulo text-[clamp(42px,7.4vw,92px)] font-normal leading-[1.04] tracking-[-0.04em] text-white"
+            destaqueClassName="text-azul-claro"
+          />
+        </h1>
 
         <p className="mt-6 max-w-[56ch] text-[clamp(16px,1.6vw,19px)] leading-relaxed text-[#c9d3df]">
           O escritório de contabilidade e assessoria empresarial que atende sua empresa pelo nome, em Rio Preto, em Jaci ou

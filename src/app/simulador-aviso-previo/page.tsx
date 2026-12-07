@@ -38,6 +38,7 @@ const regras = [
 export default function Page() {
   return (
     <PaginaFerramenta
+      caminho="/simulador-aviso-previo/"
       area="Departamento pessoal"
       titulo="Simulador de"
       destaque="aviso prévio."

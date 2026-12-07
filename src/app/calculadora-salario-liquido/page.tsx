@@ -39,6 +39,7 @@ const regras = [
 export default function Page() {
   return (
     <PaginaFerramenta
+      caminho="/calculadora-salario-liquido/"
       area="Departamento pessoal"
       titulo="Calculadora de"
       destaque={`salário líquido ${TABELAS.ano}.`}

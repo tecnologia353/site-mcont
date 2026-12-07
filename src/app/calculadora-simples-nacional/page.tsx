@@ -38,6 +38,7 @@ const regras = [
 export default function Page() {
   return (
     <PaginaFerramenta
+      caminho="/calculadora-simples-nacional/"
       area="Societário e tributário"
       titulo="Calculadora do"
       destaque="Simples Nacional."

@@ -38,6 +38,7 @@ const regras = [
 export default function Page() {
   return (
     <PaginaFerramenta
+      caminho="/calculadora-horas-extras/"
       area="Departamento pessoal"
       titulo="Calculadora de"
       destaque="horas extras."

@@ -5,10 +5,74 @@ import { WhatsAppFlutuante } from "@/components/ui/whatsapp-flutuante";
 import { Aurora } from "@/components/ui/aurora";
 import { Botao } from "@/components/ui/botao";
 import { IconeSeta, IconeWhatsApp } from "@/components/ui/icones";
-import { linkWhatsApp } from "@/content/site";
+import { empresa, ferramentas, linkWhatsApp } from "@/content/site";
+import { SITE_URL } from "@/components/seo/site-url";
+
+/** Ligações por assunto entre as calculadoras (quem usa uma costuma precisar destas). */
+const ligacoes: Record<string, string[]> = {
+  "/calculadora-rescisao/": ["/simulador-aviso-previo/", "/calculadora-de-ferias/", "/calculadora-seguro-desemprego/"],
+  "/simulador-aviso-previo/": ["/calculadora-rescisao/", "/calculadora-seguro-desemprego/", "/calculadora-de-ferias/"],
+  "/calculadora-de-ferias/": ["/calculadora-salario-liquido/", "/calculadora-rescisao/", "/calculadora-horas-extras/"],
+  "/calculadora-seguro-desemprego/": ["/calculadora-rescisao/", "/simulador-aviso-previo/", "/calculadora-salario-liquido/"],
+  "/calculadora-salario-liquido/": ["/calculadora-de-ferias/", "/calculadora-horas-extras/", "/calculadora-custo-funcionario/"],
+  "/calculadora-horas-extras/": ["/calculadora-de-jornada/", "/calculadora-salario-liquido/", "/calculadora-de-ferias/"],
+  "/calculadora-de-jornada/": ["/calculadora-horas-extras/", "/calculadora-salario-liquido/", "/calculadora-custo-funcionario/"],
+  "/calculadora-custo-funcionario/": ["/calculadora-salario-liquido/", "/calculadora-simples-nacional/", "/calculadora-pro-labore/"],
+  "/calculadora-intermitente/": ["/calculadora-salario-liquido/", "/calculadora-de-ferias/", "/calculadora-rescisao/"],
+  "/calculadora-pro-labore/": ["/calculadora-simples-nacional/", "/calculadora-lucro-presumido/", "/calculadora-irpf-minimo/"],
+  "/calculadora-simples-nacional/": ["/calculadora-lucro-presumido/", "/calculadora-pro-labore/", "/calculadora-custo-funcionario/"],
+  "/calculadora-lucro-presumido/": ["/calculadora-simples-nacional/", "/calculadora-pro-labore/", "/calculadora-irpf-minimo/"],
+  "/calculadora-irpf-minimo/": ["/calculadora-pro-labore/", "/calculadora-ir-aluguel/", "/calculadora-lucro-presumido/"],
+  "/calculadora-ir-aluguel/": ["/calculadora-irpf-minimo/", "/calculadora-rpa/", "/calculadora-pro-labore/"],
+  "/calculadora-rpa/": ["/calculadora-pro-labore/", "/calculadora-custo-funcionario/", "/calculadora-ir-aluguel/"],
+};
+
+/** Até 3 ferramentas relacionadas: as ligadas por assunto e, na falta delas, as da mesma área. */
+function relacionadas(caminho: string, area: string) {
+  const outras = ferramentas.filter((f) => f.href !== caminho);
+  const ligadas = (ligacoes[caminho] ?? []).flatMap((href) => outras.filter((f) => f.href === href));
+  const resto = [...outras.filter((f) => f.area === area), ...outras.filter((f) => f.area !== area)];
+  return [...new Set([...ligadas, ...resto])].slice(0, 3);
+}
+
+/** Dados estruturados da ferramenta: aplicativo web gratuito + trilha Início › Ferramentas › ferramenta. */
+function JsonLdFerramenta({ nome, descricao, caminho }: { nome: string; descricao: string; caminho: string }) {
+  const url = `${SITE_URL}${caminho}`;
+  const dados = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: nome,
+      description: descricao,
+      url,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      inLanguage: "pt-BR",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+      provider: { "@id": `${SITE_URL}/#organizacao`, name: empresa.nomeFormal },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Ferramentas", item: `${SITE_URL}/ferramentas/` },
+        { "@type": "ListItem", position: 3, name: nome, item: url },
+      ],
+    },
+  ];
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(dados).replace(/</g, "\\u003c") }}
+    />
+  );
+}
 
 /** Estrutura comum das páginas de ferramenta: topo, ferramenta, regras e chamada para o WhatsApp. */
 export function PaginaFerramenta({
+  caminho,
   area,
   titulo,
   destaque,
@@ -19,6 +83,8 @@ export function PaginaFerramenta({
   chamada,
   children,
 }: {
+  /** Endereço da página, igual ao `href` da ferramenta em site.ts (ex.: "/calculadora-rescisao/"). */
+  caminho: string;
   area: string;
   titulo: string;
   destaque: string;
@@ -29,8 +95,13 @@ export function PaginaFerramenta({
   chamada: { titulo: string; destaque: string; texto: string; mensagem: string; botao: string };
   children: React.ReactNode;
 }) {
+  const ferramenta = ferramentas.find((f) => f.href === caminho);
+  const nome = ferramenta?.rotulo ?? `${titulo} ${destaque}`.replace(/\.$/, "");
+  const outras = relacionadas(caminho, area);
+
   return (
     <>
+      <JsonLdFerramenta nome={nome} descricao={ferramenta?.resumo ?? descricao} caminho={caminho} />
       <Navbar />
       <main id="topo">
         <section
@@ -63,9 +134,10 @@ export function PaginaFerramenta({
         </section>
 
         <section aria-label="Calculadora" className="relative z-[3] mx-auto -mt-[clamp(28px,4vw,48px)] max-w-[1200px] px-5 print:mt-0">
-          <h2 className="hidden font-titulo text-[28px] text-marinho print:block">
+          {/* título só para a impressão (não é um subtítulo da página) */}
+          <p aria-hidden="true" className="hidden font-titulo text-[28px] text-marinho print:block">
             {titulo} {destaque} · MCONT
-          </h2>
+          </p>
           {children}
         </section>
 
@@ -75,7 +147,7 @@ export function PaginaFerramenta({
             id="h-regras"
             className="mt-3.5 max-w-[22ch] font-titulo text-[clamp(28px,3.8vw,44px)] font-normal leading-[1.1] tracking-[-0.035em] text-marinho"
           >
-            As regras por trás de <span className="text-azul">cada número.</span>
+            Entenda o cálculo: <span className="text-azul">{nome.charAt(0).toLowerCase() + nome.slice(1)}.</span>
           </h2>
           <ul className="mt-9 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {regras.map((r, i) => (
@@ -87,6 +159,30 @@ export function PaginaFerramenta({
             ))}
           </ul>
           <p className="mt-6 text-[13px] text-grafite">{aviso}</p>
+
+          {outras.length > 0 && (
+            <nav aria-labelledby="h-relacionadas" className="mt-12">
+              <h2 id="h-relacionadas" className="font-titulo text-[clamp(22px,2.4vw,28px)] font-normal tracking-[-0.03em] text-marinho">
+                Calculadoras relacionadas
+              </h2>
+              <ul className="mt-5 grid gap-3.5 sm:grid-cols-3">
+                {outras.map((f) => (
+                  <li key={f.href}>
+                    <Link
+                      href={f.href}
+                      className="group flex h-full flex-col gap-1 rounded-card bg-white p-[18px] shadow-[inset_0_0_0_1px_var(--color-borda)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_1px_var(--color-borda),var(--shadow-suave)]"
+                    >
+                      <span className="flex items-center justify-between gap-2 font-bold text-noite">
+                        {f.rotulo}
+                        <IconeSeta size={14} className="flex-none text-azul transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                      <span className="text-[13px] text-grafite">{f.descricao}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
           <div className="relative isolate mt-12 overflow-hidden rounded-[22px] bg-marinho px-[clamp(22px,4vw,48px)] py-[clamp(28px,4vw,44px)] text-white">
             <Aurora tom="noite" />

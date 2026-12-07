@@ -39,6 +39,7 @@ const regras = [
 export default function Page() {
   return (
     <PaginaFerramenta
+      caminho="/calculadora-lucro-presumido/"
       area="Societário e tributário"
       titulo="Calculadora do"
       destaque="Lucro Presumido."
