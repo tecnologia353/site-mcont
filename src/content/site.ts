@@ -36,9 +36,6 @@ export function linkWhatsApp(mensagem = "Olá! Vim pelo site da MCont e gostaria
 export const imagens = {
   vitrine: "/imagens/vitrine-escritorio.webp" as string | null,
   atendimento: "/imagens/atendimento-contador.webp" as string | null,
-  conteudoEscala: "/imagens/conteudo-escala-6x1.webp" as string | null,
-  conteudoMei: "/imagens/conteudo-mei-dividas.webp" as string | null,
-  conteudoEvento: "/imagens/conteudo-evento.webp" as string | null,
 };
 
 export const unidades = [
@@ -280,8 +277,8 @@ export const perguntas = [
 ];
 
 export const novidade = {
-  texto: "Novo: o que a escala 6x1 muda na sua folha",
-  href: "#conteudos",
+  texto: "Novo: calculadora do IRPF mínimo e dividendos",
+  href: "/calculadora-irpf-minimo/",
 };
 
 export const areas = [
@@ -413,36 +410,3 @@ export const equipe = [
   { nome: "Juliana Souza", depto: "Pessoal", cor: "var(--color-depto-pessoal)", foto: "/imagens/equipe-pessoal.webp" as string | null },
   { nome: "Felipe Rocha", depto: "Societário", cor: "var(--color-depto-societario)", foto: "/imagens/equipe-societario.webp" as string | null },
 ];
-
-export const conteudos = [
-  {
-    editoria: "Departamento pessoal",
-    capaTitulo: "Escala 6x1:",
-    capaDestaque: "o que muda para sua empresa",
-    titulo: "Entenda a escala 6x1",
-    resumo: "Vídeo e resumo para quem tem funcionários.",
-    fundo: "noite",
-    imagem: "conteudoEscala",
-    href: "#conteudos",
-  },
-  {
-    editoria: "Notícia em pauta",
-    capaTitulo: "É MEI e tem",
-    capaDestaque: "dívidas?",
-    titulo: "Proposta de perdão de dívidas do MEI",
-    resumo: "O que já foi aprovado e o que ainda depende do Congresso.",
-    fundo: "marinho",
-    imagem: "conteudoMei",
-    href: "#conteudos",
-  },
-  {
-    editoria: "Eventos",
-    capaTitulo: "A Arte de",
-    capaDestaque: "Fazer Negócios",
-    titulo: "Lançamento nacional do livro",
-    resumo: "[Resumo do lançamento e participação da MCont]",
-    fundo: "ardosia",
-    imagem: "conteudoEvento",
-    href: "#conteudos",
-  },
-] as const;
