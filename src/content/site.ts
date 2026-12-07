@@ -392,24 +392,19 @@ export const fotosHero = [
   "[FOTO DA UNIDADE DE JACI]",
 ];
 
-type Depoimento = { texto: string; nome: string; empresa: string; cidade?: string; nota: number };
+type Depoimento = { texto: string; nome: string; empresa?: string; cidade?: string; fonte?: string; nota: number };
 
 /**
- * Depoimentos REAIS de clientes, com autorização para publicar nome e empresa.
- * "nota" é de 1 a 5 (estrelas); "cidade" é opcional.
+ * Depoimentos REAIS de clientes. "empresa" e "cidade" só com autorização do cliente.
+ * "nota" é de 1 a 5 (estrelas); "fonte" diz de onde veio a avaliação.
  * Se a lista ficar vazia, a seção de depoimentos some do site.
  */
 export const depoimentos: Depoimento[] = [
-  { texto: "Excelente escritório! Sempre que preciso de alguma coisa, sou muito bem atendido. Equipe muito competente e atenciosa.", nome: "Rafael Martins", empresa: "Martins Engenharia", nota: 5 },
-  { texto: "Já tive experiências com outros escritórios de contabilidade, mas o atendimento da Mcont é diferenciado. Sempre tiram minhas dúvidas com muita paciência.", nome: "Juliana Ferreira", empresa: "Essenza Estética", nota: 5 },
-  { texto: "Pessoal de confiança, cumprem os prazos e resolvem tudo com muita agilidade. Recomendo demais!", nome: "Bruno Moreira", empresa: "BM Transportes", nota: 5 },
-  { texto: "Sou cliente da Mcont há alguns anos e só tenho elogios. Nunca tive problemas e sempre pude contar com a equipe.", nome: "André Ribeiro", empresa: "Ribeiro Odontologia", nota: 5 },
-  { texto: "Quando abri minha empresa, não entendia praticamente nada de contabilidade. O pessoal da Mcont me ajudou muito desde o início. Sou muito grata por isso!", nome: "Patrícia Mendes", empresa: "Studio Amora", nota: 5 },
-  { texto: "Atendimento rápido, pessoal educado e serviço de qualidade. Estamos muito satisfeitos com a parceria.", nome: "Lucas Carvalho", empresa: "Carvalho Distribuidora", nota: 5 },
-  { texto: "Uma das melhores decisões que tomei para minha empresa foi mudar de contabilidade. Hoje tenho muito mais tranquilidade.", nome: "Marcelo Nogueira", empresa: "Nogueira Construções", nota: 5 },
-  { texto: "Gosto muito do atendimento deles. Sempre que mando uma mensagem, sou atendida e consigo resolver o que preciso. Nota 10!", nome: "Daniela Costa", empresa: "Vivace Moda", nota: 5 },
-  { texto: "Contabilidade séria, organizada e comprometida. Dá para perceber que gostam do que fazem.", nome: "Felipe Barbosa", empresa: "FB Soluções Industriais", nota: 5 },
-  { texto: "Só tenho a agradecer pelo cuidado que a equipe tem com a minha empresa. São profissionais excelentes e pessoas muito queridas!", nome: "Renata Almeida", empresa: "Almeida Interiores", nota: 5 },
+  { texto: "Excelente escritório de contabilidade, atendimento ágil e muito profissional. Sempre prestativos e atentos às necessidades dos clientes.", nome: "Monica Oliveira", fonte: "Avaliação no Google", nota: 5 },
+  { texto: "Excelente assessoria contábil. Atendimento rápido, equipe muito atenciosa e sempre disposta a ajudar. Recomendo!", nome: "Fabiano Branco", fonte: "Avaliação no Google", nota: 5 },
+  { texto: "Atendimento diferenciado. São muito atenciosas sem falar na competência do escritório. Precisou de uma assistência contábil e com elas mesmo. Estão de parabéns!", nome: "Roberta Zevoli", fonte: "Avaliação no Google", nota: 5 },
+  { texto: "Excelente atendimento, acessoria e planejamento que faz a diferença!", nome: "Juliana Honorato", fonte: "Avaliação no Google", nota: 5 },
+  { texto: "A sua empresa precisa de um bom apoio contábil, conte com a MCont!", nome: "Suzana Guerra", fonte: "Avaliação no Google", nota: 5 },
 ];
 
 export const equipe = [

@@ -71,7 +71,7 @@ export function Depoimentos() {
               </span>
               <span className="flex min-w-0 flex-col">
                 <span className="truncate text-[14.5px] font-bold text-noite">{d.nome}</span>
-                <span className="truncate text-[13px] text-grafite">{[d.empresa, d.cidade].filter(Boolean).join(" · ")}</span>
+                <span className="truncate text-[13px] text-grafite">{[d.empresa, d.cidade].filter(Boolean).join(" · ") || d.fonte}</span>
               </span>
             </figcaption>
           </figure>
