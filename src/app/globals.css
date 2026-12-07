@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* <details> aberto e não no meio da animação de fechar (ver DetailsAnimado). */
+@custom-variant aberto (&[open]:not(.fechando));
+@custom-variant group-aberto (&:is(:where(.group)[open]:not(.fechando) *));
+
 /*
   Tokens do design system MCont (artifact "MCont", tokens.json).
   Direção visual: "Perto de você" (claro, humano) + toques de "Aurora Marinho"
