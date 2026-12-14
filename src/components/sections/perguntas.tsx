@@ -4,28 +4,38 @@ import { Botao } from "@/components/ui/botao";
 import { DetailsAnimado } from "@/components/ui/details-animado";
 import { IconeWhatsApp } from "@/components/ui/icones";
 
+type Pergunta = { pergunta: string; resposta: string };
+
 /** Dados estruturados de FAQ: permitem ao Google mostrar as perguntas no resultado de busca. */
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: perguntas.map((p) => ({
-    "@type": "Question",
-    name: p.pergunta,
-    acceptedAnswer: { "@type": "Answer", text: p.resposta },
-  })),
-};
+function faqJsonLd(itens: readonly Pergunta[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: itens.map((p) => ({
+      "@type": "Question",
+      name: p.pergunta,
+      acceptedAnswer: { "@type": "Answer", text: p.resposta },
+    })),
+  };
+}
 
 /**
  * Perguntas frequentes com <details> nativo (abre sem JavaScript e funciona no teclado).
  * Com JavaScript, anima e funciona como sanfona: uma resposta aberta por vez.
  */
-export function Perguntas() {
-  const whats = linkWhatsApp("Olá! Tenho uma dúvida sobre a contabilidade da minha empresa.");
+export function Perguntas({
+  itens = perguntas,
+  mensagem = "Olá! Tenho uma dúvida sobre a contabilidade da minha empresa.",
+}: {
+  itens?: readonly Pergunta[];
+  mensagem?: string;
+} = {}) {
+  const whats = linkWhatsApp(mensagem);
   return (
     <section id="duvidas" aria-labelledby="h-duvidas" className="bg-fundo py-[clamp(64px,9vw,112px)]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(itens)).replace(/</g, "\\u003c") }}
       />
       <div className="mx-auto grid max-w-[1200px] items-start gap-10 px-5 lg:grid-cols-[.8fr_1.2fr]">
         <div className="lg:sticky lg:top-28">
@@ -40,7 +50,7 @@ export function Perguntas() {
         </div>
 
         <div className="flex flex-col gap-3">
-          {perguntas.map((p, i) => (
+          {itens.map((p, i) => (
             <DetailsAnimado
               key={p.pergunta}
               aberto={i === 0}

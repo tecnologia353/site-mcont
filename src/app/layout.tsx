@@ -19,7 +19,7 @@ const montserrat = Montserrat({
   subsets: ["latin"],
 });
 
-const tituloPadrao = "MCont Assessoria Contábil | Contabilidade em Rio Preto e Jaci";
+const tituloPadrao = "MCont Assessoria Contábil | Contabilidade em São José do Rio Preto e Jaci";
 const descricaoPadrao =
   "Escritório de contabilidade e assessoria empresarial em São José do Rio Preto e Jaci. Fiscal, contábil, departamento pessoal, societário, financeiro e MEI.";
 
@@ -37,11 +37,11 @@ export const metadata: Metadata = {
   description: descricaoPadrao,
   keywords: [
     "contabilidade em São José do Rio Preto",
-    "escritório de contabilidade Rio Preto",
+    "escritório de contabilidade em São José do Rio Preto",
     "contador em Jaci",
     "contabilidade em Jaci SP",
-    "abrir empresa Rio Preto",
-    "trocar de contador Rio Preto",
+    "abrir empresa São José do Rio Preto",
+    "trocar de contador São José do Rio Preto",
     "contador MEI caminhoneiro",
     "assessoria contábil e empresarial",
     "departamento pessoal e eSocial",

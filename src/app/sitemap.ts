@@ -10,6 +10,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${SITE_URL}/abrir-empresa-sao-jose-do-rio-preto/`,
+      lastModified: "2026-12-14",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${SITE_URL}/ferramentas/`,
       lastModified: "2026-12-04",
       changeFrequency: "monthly",

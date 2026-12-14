@@ -15,7 +15,10 @@ export function Rodape() {
     },
     {
       titulo: "Serviços",
-      links: servicos.map((s) => ({ rotulo: s.titulo, href: "/#servicos" })),
+      links: [
+        { rotulo: "Abrir empresa em São José do Rio Preto", href: "/abrir-empresa-sao-jose-do-rio-preto/" },
+        ...servicos.map((s) => ({ rotulo: s.titulo, href: "/#servicos" })),
+      ],
     },
   ];
 

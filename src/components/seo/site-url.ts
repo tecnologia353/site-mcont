@@ -10,5 +10,5 @@ export const OG_IMAGE = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "MCONT Assessoria Contábil — Contabilidade de confiança, perto de você. Rio Preto e Jaci · SP",
+  alt: "MCONT Assessoria Contábil — Contabilidade de confiança, perto de você. São José do Rio Preto e Jaci · SP",
 };

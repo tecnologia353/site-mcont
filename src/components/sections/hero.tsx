@@ -54,7 +54,7 @@ export function Hero() {
         </h1>
 
         <p className="mt-6 max-w-[56ch] text-[clamp(16px,1.6vw,19px)] leading-relaxed text-[#c9d3df]">
-          O escritório de contabilidade e assessoria empresarial que atende sua empresa pelo nome, em Rio Preto, em Jaci ou
+          O escritório de contabilidade e assessoria empresarial que atende sua empresa pelo nome, em São José do Rio Preto, em Jaci ou
           no WhatsApp. <b className="font-semibold text-white">{empresa.valores}</b>
         </p>
 
@@ -77,7 +77,7 @@ export function Hero() {
 
         <p className="mt-6 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-texto-claro">
           <IconeEscudo size={15} className="text-azul-claro" />
-          Rio Preto e Jaci · Atendimento pelo WhatsApp
+          São José do Rio Preto e Jaci · Atendimento pelo WhatsApp
         </p>
 
         {/* vitrine: moldura de vidro com a foto */}

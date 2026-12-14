@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { casos, linkWhatsApp } from "@/content/site";
 import { CabecalhoSecao } from "@/components/ui/secao";
@@ -81,8 +82,13 @@ export function ComoComecar() {
                     </li>
                   ))}
                 </ol>
-                <div>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                   <Botao href={linkWhatsApp(`Olá! Vim pelo site da MCont: ${caso.cta.toLowerCase()}.`)}>{caso.cta}</Botao>
+                  {caso.id === "abrir" && (
+                    <Link href="/abrir-empresa-sao-jose-do-rio-preto/" className="text-[15px] font-bold text-marinho underline underline-offset-4">
+                      Como abrir empresa em São José do Rio Preto
+                    </Link>
+                  )}
                 </div>
               </motion.div>
             </AnimatePresence>

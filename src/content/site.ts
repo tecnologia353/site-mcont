@@ -46,7 +46,7 @@ export const imagens = {
 export const unidades = [
   {
     cidade: "São José do Rio Preto",
-    curto: "Rio Preto",
+    curto: "São José do Rio Preto",
     endereco: "Rua Santos Dumont, 107",
     bairro: "Vila Ercília",
     cep: "15013-100",
@@ -276,7 +276,7 @@ export const perguntas = [
   {
     pergunta: "Vocês atendem empresas de outras cidades?",
     resposta:
-      "Sim. Boa parte do atendimento acontece pelo WhatsApp e por meios digitais, então atendemos empresas de toda a região, além das unidades de Rio Preto e Jaci.",
+      "Sim. Boa parte do atendimento acontece pelo WhatsApp e por meios digitais, então atendemos empresas de toda a região, além das unidades de São José do Rio Preto e Jaci.",
   },
   {
     pergunta: "O que a reforma tributária muda para a minha empresa?",

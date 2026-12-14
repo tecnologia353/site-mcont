@@ -105,7 +105,7 @@ export function renderOgImage(size: { width: number; height: number }) {
                 marginRight: "14px",
               }}
             />
-            Rio Preto e Jaci · SP
+            São José do Rio Preto e Jaci · SP
           </div>
           <div
             style={{
